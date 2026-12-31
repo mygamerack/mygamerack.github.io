@@ -194,8 +194,11 @@ html:not(.still) #marka .mrk g>*{animation:rafa .8s cubic-bezier(.3,1.5,.5,1) ba
 .dil{display:inline-flex;flex:none;padding:3px;border-radius:99px;background:linear-gradient(#ffffff2e,#ffffff14 45%,#ffffff24);box-shadow:inset 0 0 0 1.5px #ffffff38,inset 0 1.5px 1px #ffffff80,0 6px 18px #0006}.dil a{display:grid;place-items:center;min-width:44px;height:44px;border-radius:99px;font-size:15px;font-weight:700;color:#f6f3ee;text-decoration:none;transition:background .3s,color .3s}.dil a[aria-current]{background:#f6f3ee;color:#17151a}@media(hover:hover){.dil a:not([aria-current]):hover{background:#ffffff26}}
 .dil.ust a{height:42px}.dil.orta{display:none;position:absolute;z-index:6;right:20px;top:calc(env(safe-area-inset-top,0px) + 142px);background-color:#0f0e1180}@media(min-width:1061px){.dil.orta{top:94px;right:4vw}}@media(max-width:1560px){.dil.ust{display:none}.dil.orta{display:inline-flex}}.alt .dil{margin:0 10px 10px 0;vertical-align:middle}
 .dil.liste{display:none}@media(max-width:700px) and (max-height:760px){.dil.orta{display:none}.dil.liste{display:inline-flex;margin-bottom:18px}}
+
+/* Oyun içi görüntü ve kapaktan gelen arka plan: düşük çözünürlük yumuşatılır */
+#ark>img.oi{filter:blur(2px);scale:1.02}#ark>img.kp{filter:blur(9px);scale:1.06}#ark>img.yt{clip-path:inset(0)}
 </style><script>// GitHub Pages dosyaları tarayıcıda 10 dakika tutulur. Veri dosyaları sürüm numarasıyla istenir; sayfa eskiyse kendini bir kez yeniler
-(()=>{const S='74989f45e4',D='e0e585b811',F=fetch;self.fetch=(u,o)=>F(typeof u==='string'&&/^(hepsi\/|profil\/|games\.json)/.test(u)?u+'?v='+D:u,o);
+(()=>{const S='7f124340f4',D='e0e585b811',F=fetch;self.fetch=(u,o)=>F(typeof u==='string'&&/^(hepsi\/|profil\/|games\.json)/.test(u)?u+'?v='+D:u,o);
 let son=0;const bak=async()=>{son=Date.now();try{const r=await F('surum.txt?'+son,{cache:'no-store'}),t=(await r.text()).trim();if(!r.ok||!/^\w{10}$/.test(t)||t===S||sessionStorage.getItem('surum')===t)return;
  const y=await(await F(location.pathname,{cache:'reload'})).text();if(!y.includes(t))return;const p=document.getElementById('panel');if(document.querySelector('dialog[open]')||son<Date.now()-15e3&&p&&!p.hidden)return;sessionStorage.setItem('surum',t);location.reload()}catch{}};
 bak();document.addEventListener('visibilitychange',()=>{const p=document.getElementById('panel');if(!document.hidden&&Date.now()-son>6e5&&p?.hidden)bak()})})();
@@ -205,7 +208,7 @@ const DIL=(()=>{const{x:X,t:T}={"x":{"simülasyon":"simulation","macera":"advent
 const W=[[/^(\d{4}) (?:ilk|birinci|1\.) çeyrek$/,'Q1 $1'],[/^(\d{4}) (?:ikinci|2\.) çeyrek$/,'Q2 $1'],[/^(\d{4}) (?:üçüncü|3\.) çeyrek$/,'Q3 $1'],[/^(\d{4}) (?:son|dördüncü|4\.) çeyrek$/,'Q4 $1'],[/^(\d{4}) ilk yarısı$/,'First half of $1'],[/^(\d{4}) ikinci yarısı$/,'Second half of $1'],[/^(\d{4}) ortası$/,'Mid $1'],[/^(\d{4}) sonu$/,'Late $1'],[/^(\d{4}) başı$/,'Early $1'],[/^Tarih yok$/,'No date']];
 const w=s=>{for(const[r,y]of W)if(r.test(s))return s.replace(r,y);return s.replace(/^[\p{L}]+/u,m=>A[m]||m)};
 const x=s=>T[s]||s.replace(/2\. Dünya Savaşı/gi,'ikinci dünya savaşı').split(/\.\s+|\.$/).filter(Boolean).map(c=>{const t=c.split(',').map(p=>X[lo(p.trim())]||p.trim()).join(', ');return t[0].toUpperCase()+t.slice(1)+'.'}).join(' ');
-let a;return{w,x,oyun:g=>({...g,n:g.n.replace(/^(.+) (yeni|devam) oyunu \(adı açıklanmadı\)$/,(_,a,b)=>`${b==='yeni'?'New ':''}${a} ${b==='yeni'?'game':'sequel'} (title not announced)`),x:g.x&&x(g.x),w:g.w&&w(g.w)}),acik:()=>a||=fetch('dil/en.json?v=74989f45e4').then(r=>r.json()).catch(()=>{a=null;return{}})}})();
+let a;return{w,x,oyun:g=>({...g,n:g.n.replace(/^(.+) (yeni|devam) oyunu \(adı açıklanmadı\)$/,(_,a,b)=>`${b==='yeni'?'New ':''}${a} ${b==='yeni'?'game':'sequel'} (title not announced)`),x:g.x&&x(g.x),w:g.w&&w(g.w)}),acik:()=>a||=fetch('dil/en.json?v=7f124340f4').then(r=>r.json()).catch(()=>{a=null;return{}})}})();
 </script></head><body>
 <img id="yedek" alt=""><canvas id="sivi" aria-hidden="true"></canvas>
 <header id="ust"><div id="marka"><svg class="mrk" viewBox="4 4 56 56" aria-hidden="true"><path fill="currentColor" d="M60 18H49a4 4 0 0 0-4-4H18a4 4 0 0 0-4 4v28a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4v-1H19v-8h41v11a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4h32a12 12 0 0 1 12 12z"/><g><rect x="19" y="18.5" width="7" height="16" rx="1.5"/><rect x="28.5" y="18.5" width="7" height="16" rx="1.5"/><path d="m39 20.7 6.5-2.4 5.5 14.6-6.5 2.4z"/></g></svg><b id="logo">Gamerack</b><span class="by">Made By Arda Kaya</span></div>
@@ -260,9 +263,10 @@ let a;return{w,x,oyun:g=>({...g,n:g.n.replace(/^(.+) (yeni|devam) oyunu \(adı a
 <script>// Net kapak: sayfadan kesilen küçük kapak hemen çizilir, ekranda kalırsa üstüne büyük hâli gelir.
 // adres.json: kapak kodu → Steam'deki 920×430 görselin yolu, yoksa bu sitedeki dosyanın adı (img/b/<ad>.webp)
 const Net=(()=>{let A=null,ist=null,is=0;const Q=new Set;
-const adres=()=>ist||=fetch('img/b/adres.json?v=cfb4fd46ff').then(r=>r.ok?r.json():Promise.reject()).then(j=>A=j).catch(()=>{ist=null;A=null});
+const adres=()=>ist||=fetch('img/b/adres.json?v=30e1bd3ea1').then(r=>r.ok?r.json():Promise.reject()).then(j=>A=j).catch(()=>{ist=null;A=null});
 const hedef=c=>Math.min(920,Math.ceil((c.offsetWidth||320)*Math.max(1.5,Math.min(devicePixelRatio||1,2.6))));
-const getir=async k=>{const v=A?.[k];if(!v)return;const r=await fetch(v.includes('/')?'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'+v:'img/b/'+v+'.webp');if(!r.ok)throw 0;return createImageBitmap(await r.blob())};
+const yol=k=>{const v=A?.[k];return v&&(v.includes('/')?'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'+v:'img/b/'+v+'.webp')};
+const getir=async k=>{const u=yol(k);if(!u)return;const r=await fetch(u);if(!r.ok)throw 0;return createImageBitmap(await r.blob())};
 const uygun=(c,k)=>c.isConnected&&c.iste&&c.dolu&&c.dataset.kap===k&&!c.net;
 const ciz=async c=>{const k=c.dataset.kap;let b;try{b=await getir(k)}catch{}if(!b)return;if(uygun(c,k)){
  const genis=b.width/b.height>1.7,w=genis?Math.min(hedef(c),b.width):hedef(c),h=Math.round(w*c.height/c.width),x=c.getContext('2d',{alpha:false});
@@ -271,7 +275,7 @@ const ciz=async c=>{const k=c.dataset.kap;let b;try{b=await getir(k)}catch{}if(!
  c.net=1}b.close()};
 // Aynı anda en çok dört kapak iner; sırada beklerken ekrandan çıkan atlanır
 const yur=async()=>{if(is>3)return;is++;try{await(A||adres());while(A&&Q.size){const c=Q.values().next().value;Q.delete(c);if(uygun(c,c.dataset.kap))await ciz(c)}}finally{is--}};
-return{iste(c){if(c.net||navigator.connection?.saveData)return;setTimeout(()=>{if(c.isConnected&&c.iste&&c.dolu&&!c.net&&hedef(c)>c.width){Q.add(c);yur()}},180)}}})();
+return{async yol(k){await(A||adres());return yol(k)},iste(c){if(c.net||navigator.connection?.saveData)return;setTimeout(()=>{if(c.isConnected&&c.iste&&c.dolu&&!c.net&&hedef(c)>c.width){Q.add(c);yur()}},180)}}})();
 // Kapaklar: img/n 6×16, img/e ve img/k 4×6 kapaklık sayfalardır. Sayfanın tamamı bellekte tutulmaz: yalnız
 // ekrana yaklaşan kartın kapağı kendi tuvaline kesilir, uzaklaşınca tuval boşalır. Kartın rengi kapağından çıkar.
 // Sahne görselinin odağı (0-1): her ekran oranında görünür kalması gereken nokta
@@ -310,6 +314,27 @@ const sahne=async k=>{if(k.startsWith('img/'))return indir(k);const c=document.c
  else{const g=x.createLinearGradient(20,0,96,54);g.addColorStop(0,'#1a181c');g.addColorStop(1,k.slice(5));x.fillStyle=g;x.fillRect(0,0,96,54)}
  return createImageBitmap(c)};
 return{birak,kare,piksel,en,boyu,ciz,sil,bakan,sahne,renk,renkler,kopya(a,b){if(a?.dolu){b.width=a.width;b.height=a.height;b.getContext('2d',{alpha:false}).drawImage(a,0,0);b.dolu=1;Net.iste(b)}else ciz(b)}}})();
+// Ayrıntı panelinin arka planı: oyunun sahne görseli (Steam afişi ya da ekran görüntüsü, fragman karesi, oyun içi görüntü), o da yoksa büyük kapağı.
+// Adresler sahne/<0-511>.json içinde; yalnız açılan oyunun parçası iner
+const Sahne=(()=>{const D=["Atari_-_2600","Microsoft_-_Xbox","Microsoft_-_Xbox_360","NEC_-_PC_Engine_-_TurboGrafx_16","Nintendo_-_GameCube","Nintendo_-_Game_Boy","Nintendo_-_Game_Boy_Advance","Nintendo_-_Game_Boy_Color","Nintendo_-_Nintendo_3DS","Nintendo_-_Nintendo_64","Nintendo_-_Nintendo_DS","Nintendo_-_Nintendo_Entertainment_System","Nintendo_-_Super_Nintendo_Entertainment_System","Nintendo_-_Wii","SNK_-_Neo_Geo_CD","Sega_-_Dreamcast","Sega_-_Game_Gear","Sega_-_Master_System_-_Mark_III","Sega_-_Mega-CD_-_Sega_CD","Sega_-_Mega_Drive_-_Genesis","Sega_-_Saturn","Sony_-_PlayStation","Sony_-_PlayStation_2","Sony_-_PlayStation_3","Sony_-_PlayStation_Portable","Sony_-_PlayStation_Vita","The_3DO_Company_-_3DO"],P=new Map,ST='https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/';
+const no=s=>{let h=0;for(const c of s)h=h*31+c.codePointAt(0)>>>0;return h%512};
+const parca=k=>{let p=P.get(k);if(!p){p=fetch(`sahne/${k}.json?v=9d7dce2c66`).then(r=>r.ok?r.json():Promise.reject());p.catch(()=>P.delete(k));if(P.size>20)P.clear();P.set(k,p)}return p};
+const bol=b=>b.split('/').map(encodeURIComponent).join('/');
+const yollar=(id,s)=>{const a=[],son=[];for(const x of s.split('\n')){const t=x[0],v=x.slice(1);
+ if(t==='S'){const k=ST+id.slice(1)+'/';if(v[0]==='*')a.push([`${k}${v.slice(1)}/ss_${v.slice(1)}.jpg`]);else if(v[0]==='-')a.push([`${k}ss_${v.slice(1)}.jpg`]);
+  else{const[b,c]=v.replace('+','').split('|'),k1=k+b.replace('~','library_hero.jpg'),k2=v.endsWith('+')?k1.replace(/\.jpg$/,'_2x.jpg'):c&&k+c;if(k2&&innerWidth>720&&!navigator.connection?.saveData)a.push([k2]);a.push([k1])}}
+ else if(t==='Y'){a.push([`https://i.ytimg.com/vi/${v}/maxresdefault.jpg`]);son.push([`https://i.ytimg.com/vi/${v}/hqdefault.jpg`,'yt'])}
+ else{const i=v.indexOf('/');a.push([`https://raw.githubusercontent.com/libretro-thumbnails/${D[v.slice(0,i)]}/master/Named_Snaps/${bol(v.slice(i+1))}.png`,'oi'])}}return[...a,...son]};
+const dene=(u,sinif)=>new Promise((ok,yok)=>{const m=new Image;m.alt='';m.decoding='async';if(!/ytimg|^img/.test(u))m.crossOrigin='anonymous';m.referrerPolicy='no-referrer';if(sinif)m.className=sinif;m.onload=()=>m.naturalWidth>130?m.decode().then(()=>ok(m),()=>ok(m)):yok();m.onerror=yok;m.src=u});
+// Görselin en dolu dikey kuşağı ortalanır; neredeyse boş görselde (düz renk) sıradakine geçilir
+const incele=m=>{const W=96,H=Math.max(20,Math.min(60,Math.round(96*m.naturalHeight/m.naturalWidth))),c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d',{willReadFrequently:true});x.imageSmoothingQuality='high';x.drawImage(m,0,0,W,H);const d=x.getImageData(0,0,W,H).data,k=new Float32Array(W-1);let t=0;
+ const f=(i,j)=>Math.max(Math.abs(d[i]-d[j]),Math.abs(d[i+1]-d[j+1]),Math.abs(d[i+2]-d[j+2]));for(let y=0;y<H-1;y++)for(let a=0;a<W-1;a++){const i=(y*W+a)*4,e=Math.max(0,f(i,i+4)+f(i,i+W*4)-14);k[a]+=e;t+=e}
+ let en=-1,o=.5;for(let j=0;j<=W-27;j++){let s=0,q=0;for(let a=j;a<j+26;a++){s+=k[a];q+=k[a]*(a+.5)}const p=s*(1-.5*Math.abs((j+13)/95-.5));if(p>en){en=p;o=s?q/s/95:.5}}
+ m.odk=[o,.45];return t/((W-1)*(H-1))};
+// gecerli: panel hâlâ aynı oyunda mı
+return{async bul(g,gecerli){let s='';try{s=(await parca(no(g.id)))[g.id]||''}catch{}
+ let bos=null;for(const[u,c]of s?yollar(g.id,s):[]){if(!gecerli())return;try{const m=await dene(u,c);let d=99;if(m.crossOrigin)try{d=incele(m)}catch{}if(d>=4.5)return m;bos||=m}catch{}}if(bos)return bos;
+ if(!g.kod||!gecerli())return;const k=await Net.yol(g.kod);if(k&&gecerli())try{return await dene(k,'kp')}catch{}}}})();
 // Arka plan: WebGL2 ile çizilen oyun görseli, işaretçi ışığı ve sıvı cam. Yalnız bir şey hareket ederken çizer.
 const Sivi=(()=>{
 const cv=document.getElementById('sivi'),gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
@@ -562,8 +587,10 @@ const damla=(r,i,kay,c)=>{if(az()){return}uc.style.background=c;const x=uc.getCo
 const pn=yay(0,150,20),pa=$('panel'),kap=$('kap');let pk=null,ph=600,on=null,kyn=null;
 // Zemin: sahne görseli odağından oturtulur; yoksa kapağın 96×54'lük yumuşak hâli büyütülür (bellekte 20 KB)
 const kay2=$('kay'),ark=$('ark'),tekSut=()=>innerWidth<=720;let zk='';
-const otur=()=>{const m=ark.querySelector('img');if(!m?.naturalWidth)return;const W=ark.offsetWidth,H=m.offsetHeight,o=m.naturalWidth/m.naturalHeight,s=Math.max(W/o,H),w=s*o,[x,y]=odak(m.getAttribute('src')),yz=(f,b,k,h)=>b-k<1?50:kis((f*b-h)/(b-k)*100,0,100);m.style.objectPosition=`${yz(x,w,W,W*(tekSut()?.5:.3))}% ${yz(y,s,H,H*.4)}%`};
-const zemin=async g=>{if(zk===g.h)return;const k=zk=g.h;if(k.startsWith('img/')){const m=new Image;m.alt='';m.decoding='async';m.src=k;try{await m.decode()}catch{}if(zk!==k)return;ark.replaceChildren(m);otur();oynat(m,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:900});return}
+const otur=()=>{const m=ark.querySelector('img');if(!m?.naturalWidth)return;const W=ark.offsetWidth,H=m.offsetHeight,o=m.naturalWidth/m.naturalHeight,s=Math.max(W/o,H),w=s*o,[x,y]=m.odk||odak(m.getAttribute('src')),yz=(f,b,k,h)=>b-k<1?50:kis((f*b-h)/(b-k)*100,0,100);m.style.objectPosition=`${yz(x,w,W,W*(tekSut()?.5:.3))}% ${yz(y,s,H,H*.4)}%`};
+let zid='';const zemin=async g=>{if(zid===g.id)return;zid=g.id;if(g.h.startsWith('img/'))return zemin1(g);zk='';const on=zemin1(g),m=await Sahne.bul(g,()=>zid===g.id);await on;if(zid!==g.id||!m)return;
+ const alt=[...ark.children];m.style.position='absolute';m.style.top=m.style.left=0;ark.append(m);otur();oynat(m,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:900});setTimeout(()=>alt.forEach(x=>x.remove()),1000)};
+const zemin1=async g=>{if(zk===g.h)return;const k=zk=g.h;if(k.startsWith('img/')){const m=new Image;m.alt='';m.decoding='async';m.src=k;try{await m.decode()}catch{}if(zk!==k)return;ark.replaceChildren(m);otur();oynat(m,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:900});return}
  ark.replaceChildren();try{const b=await Kapak.sahne(k);if(zk!==k){b.close();return}const c=document.createElement('canvas');c.width=96;c.height=54;const x=c.getContext('2d');x.filter='blur(3px)';x.drawImage(b,-5,-3,106,60);b.close();ark.replaceChildren(c);oynat(c,[{opacity:0},{opacity:1}],{duration:700})}catch{}};
 // Telefonda sekmeler tepeye yapışınca kapat düğmesine yer açar
 const yapis=()=>{const v=tekSut()&&$('cp').getBoundingClientRect().top-pa.getBoundingClientRect().top<62;if($('cp').classList.toggle('yap',v)!==yapis.v){yapis.v=v;Cam.kutu($('sek'))}};

@@ -73,7 +73,13 @@ w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/
 import hashlib
 AA=SITE+'img/b/adres.json';KNET=open('kapak.js').read()
 if os.path.exists(AA):KNET=open('net.js').read().replace('@A@',hashlib.sha256(open(AA,'rb').read()).hexdigest()[:10])+d(KNET,('o.w,o.h);c.dolu=1;','o.w,o.h);c.dolu=1;Net.iste(c);'),('const sil=c=>{c.iste=0;','const sil=c=>{c.iste=c.net=0;'),('drawImage(a,0,0);b.dolu=1}','drawImage(a,0,0);b.dolu=1;Net.iste(b)}'))
-w=d(w,('/*CSS*/',css+open('uye.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',open('cam.js').read()+open('kabuk.js').read()),('/*SITE*/',u))
+SN=sorted(__import__('glob').glob(SITE+'sahne/*.json'));SV=hashlib.sha256(b''.join(open(x,'rb').read() for x in SN)).hexdigest()[:10]
+KNET+=open('sahne.js').read().replace('@N@',SV).replace('/*DEPOLAR*/',json.dumps(open('net/depo.txt').read().split(),separators=(',',':')))
+KBK=d(open('kabuk.js').read(),('const zemin=async g=>{if(zk===g.h)return;','''let zid='';const zemin=async g=>{if(zid===g.id)return;zid=g.id;if(g.h.startsWith('img/'))return zemin1(g);zk='';const on=zemin1(g),m=await Sahne.bul(g,()=>zid===g.id);await on;if(zid!==g.id||!m)return;
+ const alt=[...ark.children];m.style.position='absolute';m.style.top=m.style.left=0;ark.append(m);otur();oynat(m,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:900});setTimeout(()=>alt.forEach(x=>x.remove()),1000)};
+const zemin1=async g=>{if(zk===g.h)return;'''))
+KBK=d(KBK,("[x,y]=odak(m.getAttribute('src'))","[x,y]=m.odk||odak(m.getAttribute('src'))"))
+w=d(w,('/*CSS*/',css+open('uye.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',open('cam.js').read()+KBK),('/*SITE*/',u))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 LG=open('logo/satir.svg').read()
 w=d(w,('<div id="marka"><b id="logo">','<div id="marka">'+LG+'<b id="logo">'),('<footer><b>Gamerack</b>','<footer><b class="altlg">'+LG+'Gamerack</b>'),('<title>Gamerack</title>','<title>Gamerack</title><link rel="icon" href="logo/simge.svg" type="image/svg+xml"><link rel="icon" href="logo/simge-64.png" sizes="64x64"><link rel="apple-touch-icon" href="logo/simge-180.png">'))
