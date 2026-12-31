@@ -47,10 +47,8 @@
  "Şifremi unuttum": "Forgot password",
  "E-postanı diğer üyeler görmez, yalnız site yöneticisi görebilir. Oyunlarına yazdığın kişisel notları da yalnız sen görürsün.": "Other members never see your email; only the site admin can. The personal notes on your games are visible only to you.",
  "Hesabın": "Your account",
- "Profil resmi seç": "Choose profile picture",
  "Resmi kaldır": "Remove picture",
  "Üyeler bana mesaj yazabilsin": "Members can message me",
- "Yönetim: bütün üyeler": "Admin: all members",
  "Üye sayfama git": "Go to my member page",
  "Çıkış yap": "Log out",
  "Yeni şifre": "New password",
@@ -216,7 +214,6 @@
  "En çok oynadığın türler": "Your most played genres",
  "Oynadıklarım": "Played",
  "{0} puan": "{0}/10",
- "Kütüphanendeki oyun": "Game in your library",
  "Kütüphanende var": "In your library",
  "Arşivin tamamı yükleniyor…": "Loading the full archive…",
  "Kütüphaneden çıkarıldı.": "Removed from your library.",
@@ -522,5 +519,12 @@
  "Oynayacaklarım": "To play",
  "Oynayacakların": "Your games to play",
  "Oynayacakları": "Games to play",
- "Oynadığın bir oyun ekleyince burada görünür.": "Games you have played will show up here."
+ "Oynadığın bir oyun ekleyince burada görünür.": "Games you have played will show up here.",
+ "Notların": "Your notes",
+ "Profil resmin": "Your profile picture",
+ "Resim seç": "Choose a picture",
+ "Oturum": "Session",
+ "Oyun kaydın": "Your entry",
+ "Ayarların": "Your settings",
+ "Gizlilik ayarları": "Privacy settings"
 }

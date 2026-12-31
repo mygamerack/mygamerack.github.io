@@ -83,13 +83,21 @@ u=d(u,("const KS=['Bitirdim','Oynuyorum','Ara verdim','Bıraktım'],","const KS=
  ("<div><b>${say3(l.length)}</b>oyun</div>","<div><b>${say3(l.length)}</b>oyun</div>${r2.length?`<div><b>${say3(r2.length)}</b>oynanacak</div>`:''}"),
  ("(${say3(r.length-uyG)})</button>`:''}</div>`}`)};","(${say3(r.length-uyG)})</button>`:''}</div>${r2.length?`<div class=\"ay\"><div class=\"bas\"><h2>${sen?'Oynayacakların':'Oynayacakları'}</h2></div><div class=\"grid\">${r2.slice(0,60).map(x=>ukart(x)).join('')}</div></div>`:''}`}`)};"),
  ("kazan(l)","kazan(lo)"))
+u=d(u,("$('kt').textContent=kedit?'Kütüphanendeki oyun':'Kütüphaneye ekle';",""),("kciz();if(!$('kd').open)$('kd').showModal();$('kd').scrollTop=0;","kciz();$('knk').hidden=!!b;kGiy(id,b);if(!$('kd').open)$('kd').showModal();$('kd').scrollTop=$('kf').querySelector('.gic').scrollTop=0;ksDur();"),
+ ("(!id?$('kn'):$('kh').closest('label').hidden?$('ks'):$('kh')).focus()}","(b?$('kdp').querySelector('[aria-pressed=true]'):$('kn')).focus({preventScroll:true})}"),
+ ("$('kn').oninput=()=>{if(!kedit)kid=null;oner()};","$('kn').oninput=()=>{if(!kedit&&kid){kid=null;kGiy()}oner()};"),
+ ("$('ko').innerHTML='';kciz();$('kh').focus()}","$('ko').innerHTML='';kciz();kGiy(id,g);$('kd').scrollTop=0}"),
+ ("$('hd').showModal();","hesapGiy(yeni);$('hd').showModal();"),
+ ("$('hek').hidden=$('hml').hidden=!v;","$('hek').hidden=$('hml').hidden=$('hmb').hidden=!v;"),
+ ("$('kx').onclick=",open('pencere.js').read()+"$('kx').onclick="))
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
+i=w.index('<dialog id="kd"');j=w.index('</dialog>',i)+9;w=w[:i]+open('pencere.html').read().strip()+w[j:]
 w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/</style>','<style>/*CSS*/</style><script src="ayar.js"></script>'),
  (' <label id="ara">',' <div id="sag"><label id="ara">'),('</label></header>','</label><button id="uy" aria-label="Giriş yap ya da üye ol"></button></div></header>'),
  ('<div class="bas"><h2>Kütüphanem</h2>','<div class="bas" id="bas3"><h2>Kütüphanem</h2>'),
  ('<div id="l3"></div>','<div class="cb" id="uyk"><div class="pf" id="uys" role="group" aria-label="Kütüphane bölümü"><button data-u="ben" aria-pressed="true">Kütüphanem</button><button data-u="uye" aria-pressed="false">Üyeler</button><button data-u="msj" aria-pressed="false">Mesajlar<em class="say" data-ok1 hidden></em></button></div></div><div id="l3"></div><div id="l3u" hidden></div>'),
- ('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'),('Kütüphaneni yalnızca sen görürsün.','Bu notu yalnız sen görürsün.'))
+ ('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'))
 import hashlib
 AA=SITE+'img/b/adres.json';KNET=open('kapak.js').read()
 if os.path.exists(AA):KNET=open('net.js').read().replace('@A@',hashlib.sha256(open(AA,'rb').read()).hexdigest()[:10])+d(KNET,('o.w,o.h);c.dolu=1;','o.w,o.h);c.dolu=1;Net.iste(c);'),('const sil=c=>{c.iste=0;','const sil=c=>{c.iste=c.net=0;'),('drawImage(a,0,0);b.dolu=1}','drawImage(a,0,0);b.dolu=1;Net.iste(b)}'))
@@ -99,7 +107,7 @@ KBK=d(open('kabuk.js').read(),('const zemin=async g=>{if(zk===g.h)return;','''le
  const alt=[...ark.children];m.style.position='absolute';m.style.top=m.style.left=0;ark.append(m);otur();oynat(m,[{opacity:0,transform:'scale(1.08)'},{opacity:1,transform:'none'}],{duration:900});setTimeout(()=>alt.forEach(x=>x.remove()),1000)};
 const zemin1=async g=>{if(zk===g.h)return;'''))
 KBK=d(KBK,("[x,y]=odak(m.getAttribute('src'))","[x,y]=m.odk||odak(m.getAttribute('src'))"))
-w=d(w,('/*CSS*/',css+open('uye.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',open('cam.js').read()+KBK),('/*SITE*/',u))
+w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',open('cam.js').read()+KBK),('/*SITE*/',u))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 LG=open('logo/satir.svg').read()
 w=d(w,('<div id="marka"><b id="logo">','<div id="marka">'+LG+'<b id="logo">'),('<footer><b>Gamerack</b>','<footer><b class="altlg">'+LG+'Gamerack</b>'),('<title>Gamerack</title>','<title>Gamerack</title><link rel="icon" href="logo/simge.svg" type="image/svg+xml"><link rel="icon" href="logo/simge-64.png" sizes="64x64"><link rel="apple-touch-icon" href="logo/simge-180.png">'))
