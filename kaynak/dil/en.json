@@ -432,7 +432,6 @@
  "Üye yasaklandı.": "Member banned.",
  "Yasak kaldırıldı.": "Ban removed.",
  "Gamerack": "Gamerack",
- "Made By Arda Kaya": "Made By Arda Kaya",
  "Square Enix: FFVII Revelation": "Square Enix: FFVII Revelation",
  "PC Guide: The Game Awards 2026": "PC Guide: The Game Awards 2026",
  "PC, PS5": "PC, PS5",
@@ -532,5 +531,16 @@
  "Şu an oynadıkları": "Playing",
  "Bitirdiklerin / Oynadıkların": "Finished / Played",
  "Bitirdikleri / Oynadıkları": "Finished / Played",
- "Ulaşım simülatörü": "Transport sim"
+ "Ulaşım simülatörü": "Transport sim",
+ "Yasal bilgiler": "Legal information",
+ "Kullanım koşulları": "Terms of use",
+ "Gizlilik ve KVKK": "Privacy",
+ "Telif bildirimi": "Copyright notice",
+ "İletişim": "Contact",
+ "© 2026 Gamerack. Oyun görselleri, adları ve logoları hak sahiplerine aittir.": "© 2026 Gamerack. Game images, names and logos belong to their rights holders.",
+ "Üye olarak": "By joining you accept the",
+ "kullanım koşullarını": "terms of use",
+ "kabul edersin. Verilerini nasıl kullandığımızı": ". You can read how we use your data in the",
+ "gizlilik metninde": "privacy notice",
+ "okuyabilirsin.": "."
 }
