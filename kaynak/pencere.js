@@ -10,3 +10,5 @@ const hesapGiy=yeni=>{$('hd').classList.toggle('yeni',!!yeni);const l=yeni?[]:Ob
  // Arkada en sevdiğin oyun: en yüksek puanlı, eşitse en çok oynanan
  const e=[...l].sort((a,b)=>(b[1].s||0)-(a[1].s||0)||(b[1].h||0)-(a[1].h||0)).find(([i])=>bul(i));artKoy($('hark'),e?.[0],e&&bul(e[0]),()=>$('hd').open)};
 $('hd').addEventListener('close',()=>{kno++;$('hark').replaceChildren()});
+// Pencereler 1600×900 için çizildi; bundan büyük görünüm alanında aynı oranda büyür. Küçük ekranda 1 kalır
+const buyut=()=>{const z=Math.min(innerWidth/1600,innerHeight/900,2.4);document.documentElement.style.setProperty('--z',z>1.04?z.toFixed(3):1)};buyut();addEventListener('resize',buyut);

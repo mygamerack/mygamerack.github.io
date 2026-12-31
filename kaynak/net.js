@@ -2,7 +2,7 @@
 // adres.json: kapak kodu → Steam'deki 920×430 görselin yolu, yoksa bu sitedeki dosyanın adı (img/b/<ad>.webp)
 const Net=(()=>{let A=null,ist=null,is=0;const Q=new Set;
 const adres=()=>ist||=fetch('img/b/adres.json?v=@A@').then(r=>r.ok?r.json():Promise.reject()).then(j=>A=j).catch(()=>{ist=null;A=null});
-const hedef=c=>Math.min(920,Math.ceil((c.offsetWidth||320)*Math.max(1.5,Math.min(devicePixelRatio||1,2.6))));
+const hedef=c=>Math.min(920,Math.ceil((c.offsetWidth||320)*(c.currentCSSZoom||1)*Math.max(1.5,Math.min(devicePixelRatio||1,2.6))));
 const yol=k=>{const v=A?.[k];return v&&(v.includes('/')?'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'+v:'img/b/'+v+'.webp')};
 const getir=async k=>{const u=yol(k);if(!u)return;const r=await fetch(u);if(!r.ok)throw 0;return createImageBitmap(await r.blob())};
 const uygun=(c,k)=>c.isConnected&&c.iste&&c.dolu&&c.dataset.kap===k&&!c.net;
