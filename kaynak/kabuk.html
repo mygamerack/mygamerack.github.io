@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Oyun Arşivi</title>
+<meta name="claude:search" content="250 binden fazla video oyununun arşivi ve kişisel oyun kütüphanesi: Steam oyunları, NES’ten PS5’e konsol oyunları ve yaklaşan çıkışlar. Oyun afişi gibi görünür; sıvı cam sekme çubuğu sürüklenir. Oyunlar aranır; platforma, türe, yıla göre süzülür. Oynananlar saat ve puanla kütüphaneye eklenir, benzerleri önerilir, yorum yazılır. Her oyunun profilinde bitirme süresi, yapımcısı ve YouTube fragmanı vardır. Yaklaşanlar için geri sayım ve takip listesi var. Video game database, library tracker, backlog, release calendar.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+<style>/*CSS*/</style></head><body>
+<img id="yedek" alt=""><canvas id="sivi" aria-hidden="true"></canvas>
+<header id="ust"><div id="marka"><b id="logo">Oyun Arşivi</b><span class="by">Made By Arda Kaya</span></div>
+ <nav id="cubuk" aria-label="Bölümler"><div id="taban"></div><div id="yazi" aria-hidden="true"></div><div id="mercek" aria-hidden="true"></div></nav>
+ <label id="ara"><input id="q" type="search" placeholder="Oyun ara" aria-label="Oyun veya stüdyo ara" autocomplete="off"></label></header>
+<main id="sayfalar">
+ <section class="s" id="s0" aria-label="Tüm oyunlar"><div id="sahne"><div id="bilgi"><div id="baslik"><h1>Oyun Arşivi</h1></div><div id="kunye"></div><p id="dug"></p></div>
+ <div id="raf"><div id="kadran" tabindex="0" role="listbox" aria-label="Öne çıkan oyunlar, sağ ve sol okla değiştir"></div></div></div>
+ <div class="ic"><h2 id="lb">En bilinenler</h2><div class="cb"><div class="pf" id="pf0" role="group" aria-label="Platforma göre süz"></div></div><div class="tur yatay" id="tur0" role="group" aria-label="Türe göre süz"></div><div id="sz" role="group" aria-label="Süz ve sırala"></div><div id="yuk" hidden><i></i></div><div id="l0"><p class="bos">Oyunlar yükleniyor…</p></div></div>
+ <footer><b>Oyun Arşivi</b><div class="alt"><div><span class="by">Made By Arda Kaya</span><button class="b" id="play"></button></div><div><p>/*DIPNOT*/</p><p class="kay">/*KAYNAK*/</p></div></div></footer></section>
+ <section class="s" id="s1" aria-label="Yaklaşanlar"><div id="sahne1"><div id="bilgi1"><div id="baslik1"><h1>Yaklaşanlar</h1></div><div id="kunye1"></div><p id="dug1"></p></div>
+ <div id="raf1"><div id="kadran1" tabindex="0" role="listbox" aria-label="Yakında çıkacak oyunlar, sağ ve sol okla değiştir"></div></div></div>
+ <div class="ic"><div class="bas"><h2 id="lb1">Çıkış takvimi</h2><button class="b" data-add="oyun">Oyun ekle</button></div><div class="cb"><div class="pf" id="pf1" role="group" aria-label="Platforma göre süz"></div></div><div class="suz"><nav class="mon yatay" id="mon1" aria-label="Aya git"></nav><details id="trd"><summary><span id="trs">Tür seç</span><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></summary><div class="tur" id="tur1" role="group" aria-label="Türe göre süz"></div></details></div><div id="l1"></div></div></section>
+ <section class="s" id="s2" aria-label="Takip"><div class="bas"><h2>Takip ettiklerin</h2><button class="b" data-add="oyun">Oyun ekle</button></div><div class="cb"><div class="pf" id="pf2" role="group" aria-label="Platforma göre süz"></div></div><div class="tur yatay" id="tur2" role="group" aria-label="Türe göre süz"></div><nav class="mon yatay" id="mon2" aria-label="Aya git"></nav><div id="l2"></div></section>
+ <section class="s" id="s3" aria-label="Kütüphanem"><div class="bas"><h2>Kütüphanem</h2><button class="b ana" data-add="kut">Kütüphaneye ekle</button></div><div id="l3"></div></section>
+</main>
+<div id="perde" hidden></div>
+<aside id="panel" role="dialog" aria-modal="true" aria-labelledby="ot" hidden><div id="ark" aria-hidden="true"></div><div id="tut"><i></i></div><button id="kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+<div id="kay"><div id="sol"><div id="kap"></div><div id="kim"></div></div><div id="cp"><div class="cb"><div class="pf" id="sek" role="group" aria-label="Profil bölümleri"><button data-sek="0">Bilgi</button><button data-sek="1">Süre</button><button data-sek="2">Yorumlar</button><button data-sek="3">Benzerleri</button></div></div><div id="pic"></div></div></div></aside>
+<dialog id="dlg" aria-labelledby="dt"><form id="fm"><h2 id="dt">Oyun ekle</h2>
+<label>Oyunun adı<input id="fn" required maxlength="80"></label><label>Çıkış tarihi (belli değilse boş bırak)<input id="fd" type="date"></label><label>Platformlar<input id="fp" maxlength="60" placeholder="PC, PS5"></label>
+<div class="sr"><button class="b ana" type="submit">Kaydet</button><button class="b" type="button" id="cx">Vazgeç</button></div></form></dialog>
+<dialog id="kd" aria-labelledby="kt"><form id="kf"><button type="button" class="b" id="kx">Kapat</button><h2 id="kt">Kütüphaneye ekle</h2>
+<label>Oyunun adı<input id="kn" required maxlength="100" autocomplete="off" placeholder="Örneğin Elden Ring"></label><div id="ko"></div>
+<div class="iki"><label>Kaç saat oynadın?<input id="kh" type="number" min="0" max="99999" step="0.5" inputmode="decimal" placeholder="Saat"></label><label>Durumu<select id="ks"></select></label></div><p class="su" id="kso"></p>
+<p class="et" id="pe">Puanın</p><div class="pu" id="kp" role="group" aria-labelledby="pe"></div>
+<div class="sr"><button type="button" class="b" id="kl" aria-pressed="false"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21 4 13.300A5.200 5.200 0 0 1 12 6.500a5.200 5.200 0 0 1 8 6.800z"/></svg>Beğendim</button></div>
+<p class="et" id="ye">Türleri</p><div class="yt" id="ky" role="group" aria-labelledby="ye"></div>
+<label>Platform<input id="kr" maxlength="40" placeholder="PC, PS5"></label>
+<label>Kendine not<textarea id="kc" maxlength="500"></textarea></label><p class="m">Kütüphaneni yalnızca sen görürsün.</p>
+<div class="sr"><button class="b ana" type="submit">Kaydet</button><button class="b" type="button" id="kz">Kütüphaneden çıkar</button></div></form></dialog>
+<canvas id="ucan" width="136" height="136" hidden></canvas><p id="st" role="status"></p>
+<script>/*SIVI*/</script>
+<script>/*KABUK*/</script>
+<script>/*SITE*/</script></body></html>

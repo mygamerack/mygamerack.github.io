@@ -1,0 +1,75 @@
+# Kaynaklardan tek index.html üretir: python3 -I yap.py
+import json,re,os
+os.chdir('/home/user/oyun-kaynak')
+eski=open('/tmp/claude-0/s/812457966443/scratchpad/yedek-site/index.html').read()
+k=eski.index('<script>');J=eski[k+8:eski.rindex('</script>')].split('\n')
+def bul(p,n=0):
+    i=[x for x,l in enumerate(J) if l.startswith(p)]
+    assert len(i)==1,(p,i);return J[i[0]:i[0]+n+1]
+def ic(p,a,b=None):
+    t='\n'.join(bul(p,6));i=t.index(a);j=t.index(b,i) if b else len(t);return t[i:j]
+def d(t,*L):
+    for a,b in L:
+        assert t.count(a)==1,(t.count(a),a);t=t.replace(a,b)
+    return t
+i0=[x for x,l in enumerate(J) if l.startswith('const arsivCiz')][0]
+ars=J[i0:i0+12]
+oz={
+'tm':'const '+ [l for l in ars if l.startswith(' const tm=')][0][7:],
+'kont':'\n'.join(ars[[x for x,l in enumerate(ars) if l.startswith(' const kont=')][0]:][:3]),
+'gp':'\n'.join(l for l in ars if l.startswith((' const pc=',' const gp=',' const gt='))),
+'tara':[l for l in ars if l.startswith(' const tara=')][0],
+'games':d(bul('const games=')[0],('const games=','const tumOyun=')),
+}
+kp=[x for x,l in enumerate(J) if l.startswith('const kutup=')][0]
+oz['kh']=[l for l in J[kp:kp+8] if l.startswith(' const h=hep')][0]
+oz['kr']=[l for l in J[kp:kp+8] if l.startswith(' const r=hep')][0]
+oz['kform']=d(bul('const kform=')[0],("$('kt').textContent=","$('kd').style.setProperty('--c',b||o?renkG(b||{id,n:o.n,y:o.y,yz:1}):'');$('kso').textContent=o||b?sureYazi(b):'';$('kt').textContent="))
+ks='\n'.join(bul("$('kf').onsubmit",2));oz['ksub']=ks
+oz['yliste']='\n'.join(bul('const yliste=',4)).replace('<span class="num">','<b class="num">').replace('</span> ${o.p.length}','</b> ${o.p.length}').replace("${x.s}</span>","${x.s}</b>")
+dt=[x for x,l in enumerate(J) if l.startswith('const detay=')][0]
+son=[l for l in J[dt:dt+14] if l.startswith(' if(!g.own){')][0];sub=[l for l in J[dt:dt+14] if l.startswith(" $('yf').onsubmit")][0]
+oz['dson']=son+'\n'+d(sub,("const r=e.submitter?.getBoundingClientRect();if(r)burst(r.left+r.width/2,r.top,22)","Kabuk1.dalga(120)"))+'};'
+od=[x for x,l in enumerate(J) if l.startswith("$('od').onclick")][0]
+oz['fi']=[l for l in J[od:od+6] if l.startswith(" else if(b.parentElement?.id==='fi')")][0]
+oz['sil']=[l for l in J[od:od+6] if l.startswith(" else if('sil'in")][0]
+db=[x for x,l in enumerate(J) if l.startswith('(async()=>{try{const[db')][0]
+e=[x for x,l in enumerate(J) if l.startswith('}catch{}})();')][0];oz['db']='\n'.join(J[db:e+1])
+out=[]
+for l in open('site.src.js').read().split('\n'):
+    if l.startswith('//@@'):out.append(oz[l[4:]])
+    elif l.startswith('//@'):
+        m=re.match(r'(.*?)(?:\+(\d))?$',l[3:]);out+=bul(m[1],int(m[2] or 0))
+    else:out.append(l)
+s='\n'.join(out)
+s=d(s,("$('kn').value=g.n;$('ko').innerHTML='';","$('kn').value=g.n;$('kso').textContent=sureYazi(g);$('ko').innerHTML='';"))
+s=d(s,('/*DEPO*/',open('depo.js').read()));R=json.load(open('renk.json'));s=d(s,('/*RENK*/',json.dumps(R,separators=(',',':'))))
+f=eski[eski.index('<footer'):];dip=re.search(r'<p>(.*?)</p>',f,re.S)[1];dip=dip.replace('Yorumları ve fiyat','Tamamlama süreleri 41 bin oyunda HowLongToBeat oyuncularının ortalamasıdır (açık veri dosyaları, 2025 ve 2026); “yaklaşık” yazanlar benzer oyunlardan tahmindir. Yorumları ve fiyat');assert 'HowLongToBeat' in dip;kay='<a href="https://howlongtobeat.com/">HowLongToBeat: oyun süreleri</a>'+''.join(re.findall(r'<a .*?</a>',f[:f.index('</footer>')]))
+css=open('stil.css').read()+open('ek.css').read()
+for fn in('sivi.js','kabuk.js','cam.js'):assert '</script' not in open(fn).read()
+h=open('kabuk.html').read()
+h=d(h,('/*CSS*/',css),('/*DIPNOT*/',dip),('/*KAYNAK*/',kay),('/*SIVI*/',open('kapak.js').read().replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',open('cam.js').read()+open('kabuk.js').read()),('/*SITE*/',s))
+open('site.js','w').write(s)
+os.makedirs('/home/user/oyun-takip',exist_ok=True);open('/home/user/oyun-takip/index.html','w').write(h);print(len(h.encode()))
+
+# ---- Kendi adresindeki üyelikli site: aynı sayfa + uye.* (claude.ai sürümü bunları içermez)
+SITE='/home/user/oyun-sitesi/'
+i=s.index('(async()=>{try{const[db,user]');j=s.index('}catch{}})();',i)+len('}catch{}})();')
+u=s[:i]+open('uye.js').read()+'uyBasla(ilkUye);'+s[j:]
+u=d(u,('const ilkOyun=OA();',"const ilkOyun=OA(),ilkAdres=location.href,ilkUye=/^#uye\\/(.+)$/.test(location.hash)?decodeURIComponent(location.hash.slice(5)):'';"),
+ ("const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin takma adınla herkese görünür.':'Buradan ortak yorum gönderilemiyor; yazdıkların yalnız bu cihazda durur.';",
+  "const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin kullanıcı adınla herkese görünür.':'Yorumunu herkes görsün istiyorsan giriş yap. Giriş yapmazsan yalnız bu cihazda durur.';"),
+ ('<div class="iki"><label>Takma adın<input id="ya"','<div class="iki uyeli"><label hidden>Takma adın<input id="ya"'),
+ ("const adresKapa=()=>{if(OA())history.replaceState(null,'','#'+","const adresKapa=()=>{if(OA())history.replaceState(null,'',UG==='kisi'&&Kabuk1.aktif===3?'#uye/'+encodeURIComponent(uyAd):'#'+"))
+open('site-uye.js','w').write(u)
+w=open('kabuk.html').read()
+w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/</style>','<style>/*CSS*/</style><script src="ayar.js"></script>'),
+ (' <label id="ara">',' <div id="sag"><label id="ara">'),('</label></header>','</label><button id="uy" aria-label="Giriş yap ya da üye ol"></button></div></header>'),
+ ('<div class="bas"><h2>Kütüphanem</h2>','<div class="bas" id="bas3"><h2>Kütüphanem</h2>'),
+ ('<div id="l3"></div>','<div class="cb" id="uyk"><div class="pf" id="uys" role="group" aria-label="Kütüphane bölümü"><button data-u="ben" aria-pressed="true">Benim kütüphanem</button><button data-u="uye" aria-pressed="false">Üyeler</button></div></div><div id="l3"></div><div id="l3u" hidden></div>'),
+ ('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'),('Kütüphaneni yalnızca sen görürsün.','Bu notu yalnız sen görürsün.'))
+w=d(w,('/*CSS*/',css+open('uye.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',open('kapak.js').read().replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',open('cam.js').read()+open('kabuk.js').read()),('/*SITE*/',u))
+os.makedirs(SITE+'uye',exist_ok=True);open(SITE+'index.html','w').write(w)
+for x in('games.json','hepsi','img','profil'):
+    if not os.path.lexists(SITE+x):os.symlink('/home/user/oyun-takip/'+x,SITE+x)
+print('üyelikli',len(w.encode()))
