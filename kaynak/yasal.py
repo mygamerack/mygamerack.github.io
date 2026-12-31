@@ -1,7 +1,7 @@
 # Yasal bilgiler sayfaları: yasal.html (Türkçe) ve legal.html (İngilizce). yap.py çağırır.
-ILETISIM='https://github.com/mygamerack/mygamerack.github.io/issues/new'
+HUKUK,DESTEK='gamerack.legal@gmail.com','gamerack.support@gmail.com'
 GUN=('31 Aralık 2026','December 31, 2026')
-IL=lambda t:f'<a href="{ILETISIM}" rel="noopener">{t}</a>'
+IL=lambda a:f'<a href="mailto:{a}">{a}</a>'
 TR=[('kosullar','Kullanım koşulları',f'''
 <p>Gamerack, video oyunları için ücretsiz bir arşiv ve kişisel kütüphane sitesidir. Siteyi kullanarak bu koşulları kabul edersin. Kabul etmiyorsan siteyi kullanma.</p>
 <h3>Sitenin ne olduğu</h3>
@@ -20,7 +20,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3>Değişiklikler ve hukuk</h3>
 <p>Koşullar değişirse bu sayfa ve üstündeki tarih güncellenir. Koşullara Türkiye Cumhuriyeti hukuku uygulanır. Yaşadığın ülkenin sana tanıdığı zorunlu haklar saklıdır.</p>'''),
 ('gizlilik','Gizlilik ve KVKK aydınlatma metni',f'''
-<p>Bu metin 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 10. maddesi ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) gözetilerek hazırlandı. Veri sorumlusu Gamerack sitesinin işletmecisidir.</p>
+<p>Bu metin 6698 sayılı Kişisel Verilerin Korunması Kanunu’nun 10. maddesi ve Avrupa Birliği Genel Veri Koruma Tüzüğü (GDPR) gözetilerek hazırlandı. Veri sorumlusu Gamerack sitesinin işletmecisidir; {IL(HUKUK)} adresinden ulaşılır.</p>
 <h3>Üye olmadan gezersen</h3>
 <p>Senden ad ya da e-posta istenmez. Eklediğin oyunlar ve ayarların yalnız kendi tarayıcında tutulur. Sitede reklam ya da ziyaretçi ölçüm aracı yoktur.</p>
 <h3>Üye olursan tutulan veriler</h3>
@@ -42,7 +42,7 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <h3>Ne kadar saklanır</h3>
 <p>Verilerin hesabın açık kaldığı sürece saklanır. Hesabını sildiğinde kütüphanen, notların, takip listen, yorumların, profil resmin, gönderdiğin ve aldığın mesajlar veritabanından silinir. Altyapı sağlayıcılarının yedekleri ve bağlantı kayıtları kendi süreleri dolunca silinir.</p>
 <h3>Hakların</h3>
-<p>KVKK’nın 11. maddesi ve GDPR’a göre verilerinin işlenip işlenmediğini öğrenme, bilgi ve kopya isteme, düzeltme, silme, aktarıldığı yerleri öğrenme, işlemeye itiraz etme ve zarar gördüysen giderilmesini isteme hakkın var. Kütüphane görünürlüğünü, profil resmini ve mesaj iznini hesap pencerenden değiştirebilir, hesabını oradan silebilirsin. Diğer istekler için <a href="#iletisim">iletişim</a> bölümüne bak. Yanıttan memnun kalmazsan Kişisel Verileri Koruma Kurulu’na ya da ülkendeki veri koruma kurumuna şikâyette bulunabilirsin.</p>
+<p>KVKK’nın 11. maddesi ve GDPR’a göre verilerinin işlenip işlenmediğini öğrenme, bilgi ve kopya isteme, düzeltme, silme, aktarıldığı yerleri öğrenme, işlemeye itiraz etme ve zarar gördüysen giderilmesini isteme hakkın var. Kütüphane görünürlüğünü, profil resmini ve mesaj iznini hesap pencerenden değiştirebilir, hesabını oradan silebilirsin. Diğer istekler için {IL(HUKUK)} adresine, hesabının e-postasından yaz. Başvurular en geç 30 gün içinde ücretsiz yanıtlanır. Yanıttan memnun kalmazsan Kişisel Verileri Koruma Kurulu’na ya da ülkendeki veri koruma kurumuna şikâyette bulunabilirsin.</p>
 <h3 id="cerez">Çerezler ve tarayıcı deposu</h3>
 <p>Gamerack reklam ya da izleme çerezi kullanmaz. Tarayıcının yerel deposunda yalnız sitenin çalışması için gerekenler durur: oturumun, dil seçimin, süzme ayarların, kütüphanenin ve notlarının kopyası. Bunları tarayıcı ayarlarından silebilirsin; silersen oturumun kapanır, üye değilsen eklediğin oyunlar da gider.</p>'''),
 ('telif','Telif hakkı ve marka bildirimi',f'''
@@ -50,15 +50,15 @@ TR=[('kosullar','Kullanım koşulları',f'''
 <p>Steam, Valve Corporation’ın; PlayStation, Sony Interactive Entertainment’ın; Xbox, Microsoft’un; Nintendo Switch, Nintendo’nun; YouTube, Google’ın markasıdır. Diğer tüm markalar sahiplerine aittir.</p>
 <p>Gamerack adı, logosu ve sitenin kendi tasarımı bunların dışındadır. Yazı tipleri Gabarito ve Onest, SIL Open Font License ile kullanılır.</p>
 <h3>Hak sahibiysen</h3>
-<p>Bir içeriğin hakkını ihlal ettiğini düşünüyorsan {IL('telif bildirimi gönder')}. 5846 sayılı Fikir ve Sanat Eserleri Kanunu ile ABD’deki DMCA kapsamındaki bildirimler incelenir ve haklı bulunan içerik gecikmeden kaldırılır. Bildirimde şunlar bulunsun:</p>
+<p>Bir içeriğin hakkını ihlal ettiğini düşünüyorsan {IL(HUKUK)} adresine yaz. 5846 sayılı Fikir ve Sanat Eserleri Kanunu ile ABD’deki DMCA kapsamındaki bildirimler incelenir ve haklı bulunan içerik gecikmeden kaldırılır. Bildirimde şunlar bulunsun:</p>
 <ol><li>Hakkı ihlal edilen eserin adı ve sana ait olduğunu gösteren bilgi</li><li>Kaldırılmasını istediğin içeriğin sitedeki yeri: oyun adı ve sayfa bağlantısı</li><li>Hak sahibi ya da yetkili temsilcisi olarak adın ve sana ulaşılabilecek bir iletişim yolu</li><li>Kullanıma izin verilmediğine iyi niyetle inandığını ve bilgilerin doğru olduğunu belirten beyanın</li><li>İmzan ya da elektronik imzan</li></ol>
 <h3>İtiraz</h3>
 <p>Paylaştığın bir içerik yanlışlıkla kaldırıldıysa aynı yoldan, neden hakkın olduğunu açıklayarak itiraz edebilirsin. Başkalarının haklarını tekrar tekrar ihlal eden hesaplar kapatılır.</p>
 <h3>Kaynaklar</h3>
 <p>Oyun listesi ve görseller Steam mağaza sayfaları, libretro kapak arşivi, Wikipedia ve VGChartz’dan; süreler HowLongToBeat oyuncu verilerinden derlendi. Wikipedia metin ve listeleri Creative Commons Atıf-AynıLisanslaPaylaş lisansı altındadır.</p>'''),
 ('iletisim','İletişim',f'''
-<p>Telif bildirimi, içerik şikâyeti, itiraz ve diğer istekler için {IL('GitHub üzerinden yaz')}. Ücretsiz bir GitHub hesabı gerekir.</p>
-<p><b>Buraya yazdıkların herkese açıktır.</b> Telefon, adres, imza ya da e-posta gibi kişisel bilgilerini yazma; konuyu kısaca belirt, özel bilgiler için senden ayrı bir yol istenir. Hesabını silmek için kimseye yazman gerekmez: hesap pencerendeki “Hesabı sil” yeterlidir.</p>''')]
+<ul><li><b>Telif, marka, KVKK ve diğer hukuki konular:</b> {IL(HUKUK)}</li><li><b>Hesap sorunları, içerik şikâyeti, uyarı ve engelleme itirazları, öneriler:</b> {IL(DESTEK)}</li></ul>
+<p>Hesabınla ilgili yazıyorsan kullanıcı adını ekle, şifreni asla yazma. Bize yazdığın e-posta yalnız isteğini yanıtlamak için kullanılır. Hesabını silmek için yazman gerekmez: hesap pencerendeki “Hesabı sil” yeterlidir.</p>''')]
 EN=[('terms','Terms of use',f'''
 <p>Gamerack is a free video game archive and personal library site. By using the site you accept these terms. If you do not accept them, do not use the site.</p>
 <h3>What the site is</h3>
@@ -77,7 +77,7 @@ EN=[('terms','Terms of use',f'''
 <h3>Changes and law</h3>
 <p>If the terms change, this page and the date at the top are updated. The laws of the Republic of Türkiye apply. Mandatory rights given to you by the country you live in are not affected.</p>'''),
 ('privacy','Privacy notice',f'''
-<p>This notice was prepared with Türkiye’s Personal Data Protection Law No. 6698 (KVKK) and the EU General Data Protection Regulation (GDPR) in mind. The data controller is the operator of the Gamerack site.</p>
+<p>This notice was prepared with Türkiye’s Personal Data Protection Law No. 6698 (KVKK) and the EU General Data Protection Regulation (GDPR) in mind. The data controller is the operator of the Gamerack site, reachable at {IL(HUKUK)}.</p>
 <h3>If you browse without an account</h3>
 <p>You are not asked for a name or email. The games you add and your settings stay in your own browser. The site has no ads and no visitor analytics.</p>
 <h3>Data kept if you join</h3>
@@ -99,7 +99,7 @@ EN=[('terms','Terms of use',f'''
 <h3>How long it is kept</h3>
 <p>Your data is kept while your account is open. When you delete your account, your library, notes, watchlist, reviews, profile picture and the messages you sent and received are deleted from the database. Infrastructure providers’ backups and connection logs are deleted when their own retention periods end.</p>
 <h3>Your rights</h3>
-<p>Under KVKK art. 11 and the GDPR you can ask whether your data is processed, request information and a copy, have it corrected or deleted, learn where it was transferred, object to processing, and seek compensation for damage. You can change your library’s visibility, your profile picture and message permission in your account window, and delete your account there. For other requests see <a href="#contact">contact</a>. If you are not satisfied with the answer, you can complain to the Turkish Personal Data Protection Board or the data protection authority in your country.</p>
+<p>Under KVKK art. 11 and the GDPR you can ask whether your data is processed, request information and a copy, have it corrected or deleted, learn where it was transferred, object to processing, and seek compensation for damage. You can change your library’s visibility, your profile picture and message permission in your account window, and delete your account there. For other requests, write to {IL(HUKUK)} from your account’s email address. Requests are answered free of charge within 30 days at the latest. If you are not satisfied with the answer, you can complain to the Turkish Personal Data Protection Board or the data protection authority in your country.</p>
 <h3 id="cookies">Cookies and browser storage</h3>
 <p>Gamerack uses no advertising or tracking cookies. Your browser’s local storage holds only what the site needs to work: your session, language choice, filter settings, and a copy of your library and notes. You can clear it in your browser settings; you will then be signed out, and if you are not a member the games you added will be lost.</p>'''),
 ('copyright','Copyright and trademark notice',f'''
@@ -107,15 +107,15 @@ EN=[('terms','Terms of use',f'''
 <p>Steam is a trademark of Valve Corporation; PlayStation of Sony Interactive Entertainment; Xbox of Microsoft; Nintendo Switch of Nintendo; YouTube of Google. All other trademarks belong to their owners.</p>
 <p>The Gamerack name, logo and the site’s own design are separate from these. The Gabarito and Onest typefaces are used under the SIL Open Font License.</p>
 <h3>If you are a rights holder</h3>
-<p>If you believe content infringes your rights, {IL('send a copyright notice')}. Notices under Turkish Law No. 5846 on Intellectual and Artistic Works and the US DMCA are reviewed, and content found to infringe is removed without delay. Please include:</p>
+<p>If you believe content infringes your rights, write to {IL(HUKUK)}. Notices under Turkish Law No. 5846 on Intellectual and Artistic Works and the US DMCA are reviewed, and content found to infringe is removed without delay. Please include:</p>
 <ol><li>The name of the work and information showing that it is yours</li><li>Where the content is on the site: the game’s name and a page link</li><li>Your name as the rights holder or authorized representative, and a way to reach you</li><li>A statement that you believe in good faith the use is not authorized and that your information is accurate</li><li>Your signature or electronic signature</li></ol>
 <h3>Objections</h3>
 <p>If something you posted was removed by mistake, you can object the same way and explain why you have the right to use it. Accounts that repeatedly infringe others’ rights are closed.</p>
 <h3>Sources</h3>
 <p>The game list and images were compiled from Steam store pages, the libretro cover archive, Wikipedia and VGChartz; play times come from HowLongToBeat player data. Wikipedia text and lists are available under the Creative Commons Attribution-ShareAlike license.</p>'''),
 ('contact','Contact',f'''
-<p>For copyright notices, content complaints, objections and other requests, {IL('write to us on GitHub')}. You need a free GitHub account.</p>
-<p><b>What you write there is public.</b> Do not post personal details such as your phone number, address, signature or email; describe the matter briefly and you will be given another way to send private details. You do not need to write to anyone to delete your account: “Delete account” in your account window is enough.</p>''')]
+<ul><li><b>Copyright, trademarks, privacy and other legal matters:</b> {IL(HUKUK)}</li><li><b>Account problems, content complaints, objections to warnings or bans, suggestions:</b> {IL(DESTEK)}</li></ul>
+<p>If you are writing about your account, include your username and never your password. Your email is used only to answer your request. You do not need to write to delete your account: “Delete account” in your account window is enough.</p>''')]
 CSS='''*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:20px}body{margin:0;background:radial-gradient(900px 600px at 85% -10%,#c9a24a40,#0000 70%),radial-gradient(700px 600px at -10% 40%,#2f6b6440,#0000 70%),#121114;background-attachment:fixed;color:#f7f4ef;font:17px/1.65 Onest,system-ui,sans-serif;color-scheme:dark;overflow-wrap:break-word}
 a{color:#e6c676;text-underline-offset:3px}h1,h2,h3,.lg{font-family:Gabarito,Onest,sans-serif;font-weight:800;letter-spacing:-.02em;line-height:1.1;text-wrap:balance}
 .k{max-width:1120px;margin:auto;padding:20px max(4vw,20px) 60px}header{display:flex;justify-content:space-between;align-items:center;gap:14px}.lg{display:flex;align-items:center;gap:11px;min-height:46px;color:inherit;text-decoration:none;font-size:27px}.lg svg{width:42px;height:42px}.lg g{fill:#d9b768}
