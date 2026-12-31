@@ -55,18 +55,20 @@ os.makedirs('/home/user/oyun-takip',exist_ok=True);open('/home/user/oyun-takip/i
 # ---- Kendi adresindeki üyelikli site: aynı sayfa + uye.* (claude.ai sürümü bunları içermez)
 SITE='/home/user/oyun-sitesi/'
 i=s.index('(async()=>{try{const[db,user]');j=s.index('}catch{}})();',i)+len('}catch{}})();')
-u=s[:i]+open('uye.js').read()+'uyBasla(ilkUye);'+s[j:]
+u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+'uyBasla(ilkUye);'+s[j:]
 u=d(u,('const ilkOyun=OA();',"const ilkOyun=OA(),ilkAdres=location.href,ilkUye=/^#uye\\/(.+)$/.test(location.hash)?decodeURIComponent(location.hash.slice(5)):'';"),
  ("const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin takma adınla herkese görünür.':'Buradan ortak yorum gönderilemiyor; yazdıkların yalnız bu cihazda durur.';",
   "const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin kullanıcı adınla herkese görünür.':'Yorumunu herkes görsün istiyorsan giriş yap. Giriş yapmazsan yalnız bu cihazda durur.';"),
  ('<div class="iki"><label>Takma adın<input id="ya"','<div class="iki uyeli"><label hidden>Takma adın<input id="ya"'),
- ("const adresKapa=()=>{if(OA())history.replaceState(null,'','#'+","const adresKapa=()=>{if(OA())history.replaceState(null,'',UG==='kisi'&&Kabuk1.aktif===3?'#uye/'+encodeURIComponent(uyAd):UG==='yon'&&Kabuk1.aktif===3?'#yonetim':'#'+"))
+ ("const adresKapa=()=>{if(OA())history.replaceState(null,'','#'+","const adresKapa=()=>{if(OA())history.replaceState(null,'',UG==='kisi'&&Kabuk1.aktif===3?'#uye/'+encodeURIComponent(uyAd):UG==='yon'&&Kabuk1.aktif===3?'#yonetim':(UG==='msj'||UG==='sohbet')&&Kabuk1.aktif===3?'#mesajlar'+(SK?'/'+encodeURIComponent(SK.ad):''):'#'+"))
+u=d(u,("<b>${esc(String(x.ad||'').slice(0,30)||'Adsız oyuncu')}</b>${x.u?'':' (sen)'}","${(k=>k?`<button type=\"button\" class=\"yok\" data-yk=\"${esc(x.ad)}\">${av(String(x.ad||'?'),'',k)}<b>${esc(x.ad)}</b></button><span data-rz=\"${k}\"></span>`:`<b>${esc(String(x.ad||'').slice(0,30)||'Adsız oyuncu')}</b>`)(x.u||ben)}${x.u?'':' (sen)'}"),
+ ("if(b.dataset.sek)sekme(+b.dataset.sek);","if(b.dataset.yk){const a=b.dataset.yk;Kabuk1.kapa();setTimeout(()=>uyeGit(a),420)}else if(b.dataset.sek)sekme(+b.dataset.sek);"))
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
 w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/</style>','<style>/*CSS*/</style><script src="ayar.js"></script>'),
  (' <label id="ara">',' <div id="sag"><label id="ara">'),('</label></header>','</label><button id="uy" aria-label="Giriş yap ya da üye ol"></button></div></header>'),
  ('<div class="bas"><h2>Kütüphanem</h2>','<div class="bas" id="bas3"><h2>Kütüphanem</h2>'),
- ('<div id="l3"></div>','<div class="cb" id="uyk"><div class="pf" id="uys" role="group" aria-label="Kütüphane bölümü"><button data-u="ben" aria-pressed="true">Benim kütüphanem</button><button data-u="uye" aria-pressed="false">Üyeler</button></div></div><div id="l3"></div><div id="l3u" hidden></div>'),
+ ('<div id="l3"></div>','<div class="cb" id="uyk"><div class="pf" id="uys" role="group" aria-label="Kütüphane bölümü"><button data-u="ben" aria-pressed="true">Kütüphanem</button><button data-u="uye" aria-pressed="false">Üyeler</button><button data-u="msj" aria-pressed="false">Mesajlar<em class="say" data-ok1 hidden></em></button></div></div><div id="l3"></div><div id="l3u" hidden></div>'),
  ('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'),('Kütüphaneni yalnızca sen görürsün.','Bu notu yalnız sen görürsün.'))
 w=d(w,('/*CSS*/',css+open('uye.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',open('kapak.js').read().replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',open('cam.js').read()+open('kabuk.js').read()),('/*SITE*/',u))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
