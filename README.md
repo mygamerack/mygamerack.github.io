@@ -1,4 +1,4 @@
-# Oyun Arşivi
+# Gamerack
 
 256 bin oyunluk arşiv ve kişisel oyun kütüphanesi.
 

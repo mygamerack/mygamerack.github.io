@@ -69,6 +69,7 @@ w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/
  ('<div id="l3"></div>','<div class="cb" id="uyk"><div class="pf" id="uys" role="group" aria-label="Kütüphane bölümü"><button data-u="ben" aria-pressed="true">Benim kütüphanem</button><button data-u="uye" aria-pressed="false">Üyeler</button></div></div><div id="l3"></div><div id="l3u" hidden></div>'),
  ('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'),('Kütüphaneni yalnızca sen görürsün.','Bu notu yalnız sen görürsün.'))
 w=d(w,('/*CSS*/',css+open('uye.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',open('kapak.js').read().replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',open('cam.js').read()+open('kabuk.js').read()),('/*SITE*/',u))
+assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 os.makedirs(SITE+'uye',exist_ok=True);open(SITE+'index.html','w').write(w)
 for x in('games.json','hepsi','img','profil'):
     if not os.path.lexists(SITE+x):os.symlink('/home/user/oyun-takip/'+x,SITE+x)
