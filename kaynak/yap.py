@@ -72,7 +72,12 @@ w=d(w,('/*CSS*/',css+open('uye.css').read()),('/*DIPNOT*/',dip.replace('ziyaret�
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 LG=open('logo/satir.svg').read()
 w=d(w,('<div id="marka"><b id="logo">','<div id="marka">'+LG+'<b id="logo">'),('<footer><b>Gamerack</b>','<footer><b class="altlg">'+LG+'Gamerack</b>'),('<title>Gamerack</title>','<title>Gamerack</title><link rel="icon" href="logo/simge.svg" type="image/svg+xml"><link rel="icon" href="logo/simge-64.png" sizes="64x64"><link rel="apple-touch-icon" href="logo/simge-180.png">'))
-os.makedirs(SITE+'uye',exist_ok=True);open(SITE+'index.html','w').write(w)
 for x in('games.json','hepsi','img','profil'):
     if not os.path.lexists(SITE+x):os.symlink('/home/user/oyun-takip/'+x,SITE+x)
-print('üyelikli',len(w.encode()))
+import hashlib,glob
+H=hashlib.sha256()
+for f in['games.json']+sorted(glob.glob('hepsi/*',root_dir=SITE)+glob.glob('profil/*',root_dir=SITE)):H.update(open(SITE+f,'rb').read())
+D=H.hexdigest()[:10];w=d(w,('<script src="ayar.js"></script>','<script>'+open('surum.js').read().replace('@D@',D)+'</script><script src="ayar.js"></script>'))
+V=hashlib.sha256(w.encode()).hexdigest()[:10];w=d(w,('@S@',V))
+os.makedirs(SITE+'uye',exist_ok=True);open(SITE+'index.html','w').write(w);open(SITE+'surum.txt','w').write(V)
+print('üyelikli',V,D,len(w.encode()))
