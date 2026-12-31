@@ -49,6 +49,7 @@ f=eski[eski.index('<footer'):];dip=re.search(r'<p>(.*?)</p>',f,re.S)[1];dip=dip.
 css=open('stil.css').read()+open('ek.css').read()
 for fn in('sivi.js','kabuk.js','cam.js'):assert '</script' not in open(fn).read()
 h=open('kabuk.html').read()
+h=h.replace('@IMZA@',open('imza.txt').read()) # imza yalnız eski sayfada; imza.txt depoya konmaz
 h=d(h,('/*CSS*/',css),('/*DIPNOT*/',dip),('/*KAYNAK*/',kay),('/*SIVI*/',open('kapak.js').read().replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',open('cam.js').read()+open('kabuk.js').read()),('/*SITE*/',s))
 open('site.js','w').write(s)
 os.makedirs('/home/user/oyun-takip',exist_ok=True);open('/home/user/oyun-takip/index.html','w').write(h);print(len(h.encode()))
@@ -132,7 +133,7 @@ LG=open('logo/satir.svg').read()
 w=d(w,('<div id="marka"><b id="logo">','<div id="marka">'+LG+'<b id="logo">'),('<footer><b>Gamerack</b>','<footer><b class="altlg">'+LG+'Gamerack</b>'),('<title>Gamerack</title>','<title>Gamerack</title><link rel="icon" href="logo/simge.svg" type="image/svg+xml"><link rel="icon" href="logo/simge-64.png" sizes="64x64"><link rel="apple-touch-icon" href="logo/simge-180.png">'))
 # İmza kaldırıldı; yasal sayfalar ve bağlantıları (yasal.py)
 YB=lambda c:'<nav class="'+c+'" aria-label="Yasal bilgiler"><a href="yasal.html#kosullar">Kullanım koşulları</a><a href="yasal.html#gizlilik">Gizlilik ve KVKK</a><a href="yasal.html#telif">Telif bildirimi</a><a href="yasal.html#iletisim">İletişim</a></nav>'
-w=d(w,('</b><span class="by">Made By Arda Kaya</span></div>','</b></div>'),('<div><span class="by">Made By Arda Kaya</span>','<div>'),('</p></div></div></footer>','</p>'+YB('ysl')+'<p class="tlf">© 2026 Gamerack. Oyun görselleri, adları ve logoları hak sahiplerine aittir.</p></div></div></footer>'),
+w=d(w,('</b><span class="by">@IMZA@</span></div>','</b></div>'),('<div><span class="by">@IMZA@</span>','<div>'),('</p></div></div></footer>','</p>'+YB('ysl')+'<p class="tlf">© 2026 Gamerack. Oyun görselleri, adları ve logoları hak sahiplerine aittir.</p></div></div></footer>'),
  ('Oyunlarına yazdığın kişisel notları da yalnız sen görürsün.</p>','Oyunlarına yazdığın kişisel notları da yalnız sen görürsün.</p><p class="m" id="usk">Üye olarak <a href="yasal.html#kosullar" target="_blank" rel="noopener">kullanım koşullarını</a> kabul edersin. Verilerini nasıl kullandığımızı <a href="yasal.html#gizlilik" target="_blank" rel="noopener">gizlilik metninde</a> okuyabilirsin.</p>'),
  ("$('usn').hidden=!y;","$('usn').hidden=$('usk').hidden=!y;"))
 from yasal import yaz as yasal_yaz
@@ -174,7 +175,7 @@ en=en.replace(' title="Türkçe" aria-current="true">',' title="Türkçe">').rep
 # İlk gelişte tarayıcı dilleri arasında Türkçe yoksa İngilizce sayfa açılır; elle yapılan seçim hep önce gelir
 w=d(w,('<meta charset="utf-8">','''<meta charset="utf-8"><script>try{const d=localStorage['oyun.dil'];if(d?d==='en':!/bot|crawl|spider/i.test(navigator.userAgent)&&![].concat(navigator.languages||navigator.language).some(x=>/^tr/i.test(x)))location.replace('en.html'+location.search+location.hash)}catch{}</script>'''))
 AC=open('dil/acik-en.json').read()
-assert 'Arda' not in w+en
+assert '@IMZA@' not in w+en and open('imza.txt').read() not in w+en
 V=hashlib.sha256((w+en+AC).encode()).hexdigest()[:10];w=w.replace('@S@',V);en=en.replace('@S@',V)
 os.makedirs(SITE+'dil',exist_ok=True);open(SITE+'dil/en.json','w').write(AC);open(SITE+'en.html','w').write(en)
 os.makedirs(SITE+'uye',exist_ok=True);open(SITE+'index.html','w').write(w);open(SITE+'surum.txt','w').write(V)
