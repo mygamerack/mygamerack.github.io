@@ -195,7 +195,7 @@ html:not(.still) #marka .mrk g>*{animation:rafa .8s cubic-bezier(.3,1.5,.5,1) ba
 .dil.ust a{height:42px}.dil.orta{display:none;position:absolute;z-index:6;right:20px;top:calc(env(safe-area-inset-top,0px) + 142px);background-color:#0f0e1180}@media(min-width:1061px){.dil.orta{top:94px;right:4vw}}@media(max-width:1560px){.dil.ust{display:none}.dil.orta{display:inline-flex}}.alt .dil{margin:0 10px 10px 0;vertical-align:middle}
 .dil.liste{display:none}@media(max-width:700px) and (max-height:760px){.dil.orta{display:none}.dil.liste{display:inline-flex;margin-bottom:18px}}
 </style><script>// GitHub Pages dosyaları tarayıcıda 10 dakika tutulur. Veri dosyaları sürüm numarasıyla istenir; sayfa eskiyse kendini bir kez yeniler
-(()=>{const S='d81628c622',D='e0e585b811',F=fetch;self.fetch=(u,o)=>F(typeof u==='string'&&/^(hepsi\/|profil\/|games\.json)/.test(u)?u+'?v='+D:u,o);
+(()=>{const S='74989f45e4',D='e0e585b811',F=fetch;self.fetch=(u,o)=>F(typeof u==='string'&&/^(hepsi\/|profil\/|games\.json)/.test(u)?u+'?v='+D:u,o);
 let son=0;const bak=async()=>{son=Date.now();try{const r=await F('surum.txt?'+son,{cache:'no-store'}),t=(await r.text()).trim();if(!r.ok||!/^\w{10}$/.test(t)||t===S||sessionStorage.getItem('surum')===t)return;
  const y=await(await F(location.pathname,{cache:'reload'})).text();if(!y.includes(t))return;const p=document.getElementById('panel');if(document.querySelector('dialog[open]')||son<Date.now()-15e3&&p&&!p.hidden)return;sessionStorage.setItem('surum',t);location.reload()}catch{}};
 bak();document.addEventListener('visibilitychange',()=>{const p=document.getElementById('panel');if(!document.hidden&&Date.now()-son>6e5&&p?.hidden)bak()})})();
@@ -205,7 +205,7 @@ const DIL=(()=>{const{x:X,t:T}={"x":{"simülasyon":"simulation","macera":"advent
 const W=[[/^(\d{4}) (?:ilk|birinci|1\.) çeyrek$/,'Q1 $1'],[/^(\d{4}) (?:ikinci|2\.) çeyrek$/,'Q2 $1'],[/^(\d{4}) (?:üçüncü|3\.) çeyrek$/,'Q3 $1'],[/^(\d{4}) (?:son|dördüncü|4\.) çeyrek$/,'Q4 $1'],[/^(\d{4}) ilk yarısı$/,'First half of $1'],[/^(\d{4}) ikinci yarısı$/,'Second half of $1'],[/^(\d{4}) ortası$/,'Mid $1'],[/^(\d{4}) sonu$/,'Late $1'],[/^(\d{4}) başı$/,'Early $1'],[/^Tarih yok$/,'No date']];
 const w=s=>{for(const[r,y]of W)if(r.test(s))return s.replace(r,y);return s.replace(/^[\p{L}]+/u,m=>A[m]||m)};
 const x=s=>T[s]||s.replace(/2\. Dünya Savaşı/gi,'ikinci dünya savaşı').split(/\.\s+|\.$/).filter(Boolean).map(c=>{const t=c.split(',').map(p=>X[lo(p.trim())]||p.trim()).join(', ');return t[0].toUpperCase()+t.slice(1)+'.'}).join(' ');
-let a;return{w,x,oyun:g=>({...g,n:g.n.replace(/^(.+) (yeni|devam) oyunu \(adı açıklanmadı\)$/,(_,a,b)=>`${b==='yeni'?'New ':''}${a} ${b==='yeni'?'game':'sequel'} (title not announced)`),x:g.x&&x(g.x),w:g.w&&w(g.w)}),acik:()=>a||=fetch('dil/en.json?v=d81628c622').then(r=>r.json()).catch(()=>{a=null;return{}})}})();
+let a;return{w,x,oyun:g=>({...g,n:g.n.replace(/^(.+) (yeni|devam) oyunu \(adı açıklanmadı\)$/,(_,a,b)=>`${b==='yeni'?'New ':''}${a} ${b==='yeni'?'game':'sequel'} (title not announced)`),x:g.x&&x(g.x),w:g.w&&w(g.w)}),acik:()=>a||=fetch('dil/en.json?v=74989f45e4').then(r=>r.json()).catch(()=>{a=null;return{}})}})();
 </script></head><body>
 <img id="yedek" alt=""><canvas id="sivi" aria-hidden="true"></canvas>
 <header id="ust"><div id="marka"><svg class="mrk" viewBox="4 4 56 56" aria-hidden="true"><path fill="currentColor" d="M60 18H49a4 4 0 0 0-4-4H18a4 4 0 0 0-4 4v28a4 4 0 0 0 4 4h28a4 4 0 0 0 4-4v-1H19v-8h41v11a12 12 0 0 1-12 12H16A12 12 0 0 1 4 48V16A12 12 0 0 1 16 4h32a12 12 0 0 1 12 12z"/><g><rect x="19" y="18.5" width="7" height="16" rx="1.5"/><rect x="28.5" y="18.5" width="7" height="16" rx="1.5"/><path d="m39 20.7 6.5-2.4 5.5 14.6-6.5 2.4z"/></g></svg><b id="logo">Gamerack</b><span class="by">Made By Arda Kaya</span></div>
@@ -257,7 +257,22 @@ let a;return{w,x,oyun:g=>({...g,n:g.n.replace(/^(.+) (yeni|devam) oyunu \(adı a
 <label>Note to self<textarea id="kc" maxlength="500"></textarea></label><p class="m">Only you can see this note.</p>
 <div class="sr"><button class="b ana" type="submit">Save</button><button class="b" type="button" id="kz">Remove from library</button></div></form></dialog>
 <canvas id="ucan" width="136" height="136" hidden></canvas><p id="st" role="status"></p>
-<script>// Kapaklar: img/n 6×16, img/e ve img/k 4×6 kapaklık sayfalardır. Sayfanın tamamı bellekte tutulmaz: yalnız
+<script>// Net kapak: sayfadan kesilen küçük kapak hemen çizilir, ekranda kalırsa üstüne büyük hâli gelir.
+// adres.json: kapak kodu → Steam'deki 920×430 görselin yolu, yoksa bu sitedeki dosyanın adı (img/b/<ad>.webp)
+const Net=(()=>{let A=null,ist=null,is=0;const Q=new Set;
+const adres=()=>ist||=fetch('img/b/adres.json?v=cfb4fd46ff').then(r=>r.ok?r.json():Promise.reject()).then(j=>A=j).catch(()=>{ist=null;A=null});
+const hedef=c=>Math.min(920,Math.ceil((c.offsetWidth||320)*Math.max(1.5,Math.min(devicePixelRatio||1,2.6))));
+const getir=async k=>{const v=A?.[k];if(!v)return;const r=await fetch(v.includes('/')?'https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/'+v:'img/b/'+v+'.webp');if(!r.ok)throw 0;return createImageBitmap(await r.blob())};
+const uygun=(c,k)=>c.isConnected&&c.iste&&c.dolu&&c.dataset.kap===k&&!c.net;
+const ciz=async c=>{const k=c.dataset.kap;let b;try{b=await getir(k)}catch{}if(!b)return;if(uygun(c,k)){
+ const genis=b.width/b.height>1.7,w=genis?Math.min(hedef(c),b.width):hedef(c),h=Math.round(w*c.height/c.width),x=c.getContext('2d',{alpha:false});
+ if(w>c.width){const e=document.createElement('canvas');if(!genis){e.width=c.width;e.height=c.height;e.getContext('2d').drawImage(c,0,0)}
+  c.width=w;c.height=h;x.imageSmoothingQuality='high';if(genis)x.drawImage(b,0,0,w,h);else{x.drawImage(e,0,0,w,h);const g=h*b.width/b.height;x.drawImage(b,(w-g)/2,0,g,h);e.width=1}}
+ c.net=1}b.close()};
+// Aynı anda en çok dört kapak iner; sırada beklerken ekrandan çıkan atlanır
+const yur=async()=>{if(is>3)return;is++;try{await(A||adres());while(A&&Q.size){const c=Q.values().next().value;Q.delete(c);if(uygun(c,c.dataset.kap))await ciz(c)}}finally{is--}};
+return{iste(c){if(c.net||navigator.connection?.saveData)return;setTimeout(()=>{if(c.isConnected&&c.iste&&c.dolu&&!c.net&&hedef(c)>c.width){Q.add(c);yur()}},180)}}})();
+// Kapaklar: img/n 6×16, img/e ve img/k 4×6 kapaklık sayfalardır. Sayfanın tamamı bellekte tutulmaz: yalnız
 // ekrana yaklaşan kartın kapağı kendi tuvaline kesilir, uzaklaşınca tuval boşalır. Kartın rengi kapağından çıkar.
 // Sahne görselinin odağı (0-1): her ekran oranında görünür kalması gereken nokta
 const ODK={"e1086940":[22,45],"e1091500":[66,32],"e1145360":[50,40],"e1174180":[74,38],"e1245620":[50,48],"e1593500":[53,48],"e2050650":[16,50],"e220":[73,38],"e292030":[70,38],"e367520":[45,45],"e413150":[87,70],"e489830":[73,45],"e504230":[50,50],"e620":[58,55],"e632470":[68,48],"e814380":[50,62],"amongus":[48,40],"ananta":[40,35],"apothecary":[50,55],"arizona":[75,45],"armatus":[62,35],"b4b2":[55,50],"brokensword2":[72,60],"clutch":[65,60],"coh":[45,60],"corpseparty":[52,60],"danganronpa":[62,50],"darkheresy":[55,50],"erosion":[80,50],"exodus":[68,50],"fable":[72,35],"fateextra":[55,40],"ff7":[45,40],"graveseasons":[52,45],"gundam":[60,50],"humankind2":[60,50],"inj3":[45,30],"intothedead":[50,55],"karia":[45,35],"lotf2":[60,45],"megaman":[60,50],"metro":[58,35],"muramasa":[55,60],"outward2":[50,50],"p4r":[55,45],"pony2":[50,40],"roadkings":[50,40],"s2295170":[40,50],"s2348250":[55,40],"s2376260":[50,60],"s2744160":[65,40],"s3078150":[42,60],"s3371050":[30,40],"s3517740":[60,45],"s3749580":[47,45],"saga3":[52,50],"showa":[60,45],"sod3":[35,40],"spyro":[62,45],"squadron42":[50,55],"starfinder":[48,40],"stranger":[48,45],"stronghold4":[52,65],"swordfairy":[55,45],"talos3":[55,45],"tankrat":[55,50],"titanquest2":[45,40],"tomb":[53,35],"trine6":[58,35],"tropico7":[55,40],"usualjune":[58,65],"windblown":[52,50],"witchbrook":[45,40],"witchfire":[50,40],"wolong2":[50,35],"yugioh":[48,45]},odak=u=>(ODK[/hero\/(.+)\.jpg/.exec(u)?.[1]]||[50,45]).map(x=>x/100);
@@ -279,14 +294,14 @@ const birak=()=>{for(const k of[...ac.keys()])at(k)};
 // Kapak renkleri önceden çıkarıldı (hepsi/renk.json, kapak başına 16 bit): kart, kapağı inmeden kendi rengini alır
 let RK={};const renkler=j=>{for(const k in j){const s=atob(j[k]),a=new Uint16Array(s.length/2);for(let i=0;i<a.length;i++)a[i]=s.charCodeAt(i*2)|s.charCodeAt(i*2+1)<<8;RK[k]=a}};
 const renk=k=>{const v=RK[k[0]]?.[+k.slice(1)];return v==null?undefined:'#'+[(v>>11)*255/31,(v>>5&63)*255/63,(v&31)*255/31].map(x=>Math.round(x).toString(16).padStart(2,'0')).join('')};
-const bas=async(c,b,k,o)=>{const p=kare(b)?await piksel(b,o.x,o.y,o.w,o.h):0;if(c.dataset.kap!==k||!c.iste||c.dolu)return;c.width=o.w;c.height=o.h;const x=c.getContext('2d',{alpha:false});if(p)x.putImageData(p.d,-p.x,-p.y);else x.drawImage(b,o.x,o.y,o.w,o.h,0,0,o.w,o.h);c.dolu=1;if(!hareketsiz())c.animate([{opacity:0},{opacity:1}],260)};
+const bas=async(c,b,k,o)=>{const p=kare(b)?await piksel(b,o.x,o.y,o.w,o.h):0;if(c.dataset.kap!==k||!c.iste||c.dolu)return;c.width=o.w;c.height=o.h;const x=c.getContext('2d',{alpha:false});if(p)x.putImageData(p.d,-p.x,-p.y);else x.drawImage(b,o.x,o.y,o.w,o.h,0,0,o.w,o.h);c.dolu=1;Net.iste(c);if(!hareketsiz())c.animate([{opacity:0},{opacity:1}],260)};
 const hareketsiz=()=>document.documentElement.classList.contains('still');
 // Aynı sayfadaki kapaklar tek açılışta çizilir
 const sira=new Map();let is=0;
 // En çok üç sayfa aynı anda iner; sıra beklerken ekrandan çıkan kapaklar atlanır
 const yur=async()=>{if(is>2)return;is++;await 0;while(sira.size){const[u,S]=sira.entries().next().value;sira.delete(u);if(![...S].some(c=>c.isConnected&&c.iste&&!c.dolu))continue;try{const b=await sayfa(u);for(const c of S)if(c.isConnected&&!c.dolu&&c.iste)await bas(c,b,c.dataset.kap,yer(c.dataset.kap))}catch{}}is--};
 const ciz=c=>{c.iste=1;if(c.dolu)return;const u=yer(c.dataset.kap).url;sira.has(u)||sira.set(u,new Set());sira.get(u).add(c);yur()};
-const sil=c=>{c.iste=0;if(c.dolu){c.width=c.height=1;c.dolu=0}};
+const sil=c=>{c.iste=c.net=0;if(c.dolu){c.width=c.height=1;c.dolu=0}};
 const gorenler=new Map(),bakan=(kok,el)=>{let io=gorenler.get(kok);if(!io){io=new IntersectionObserver(es=>{for(const e of es){const c=e.target.querySelector('canvas');e.target.yakin=e.isIntersecting;if(c)e.isIntersecting?ciz(c):sil(c)}},{root:kok,rootMargin:'350px 0px'});io.g=new WeakSet;gorenler.set(kok,io)}
  for(const k of el.querySelectorAll('.card,.bz button,.onz button,.uyb em>span')){if(!io.g.has(k)){io.g.add(k);io.observe(k)}else if(k.yakin){const c=k.querySelector('canvas');c&&!c.dolu&&ciz(c)}}};
 // Arka plan: sahne görseli, yoksa kapağın yumuşatılmış hâli, o da yoksa düz renk
@@ -294,7 +309,7 @@ const sahne=async k=>{if(k.startsWith('img/'))return indir(k);const c=document.c
  if(k.startsWith('kap:')){const o=yer(k.slice(4)),t=document.createElement('canvas');t.width=o.w;t.height=o.h;t.iste=1;t.dataset.kap=k.slice(4);await bas(t,await sayfa(o.url),t.dataset.kap,o);x.drawImage(t,0,o.h*.03,o.w,o.h*.94,0,0,96,54);x.filter='blur(2px)';x.drawImage(c,0,0)}
  else{const g=x.createLinearGradient(20,0,96,54);g.addColorStop(0,'#1a181c');g.addColorStop(1,k.slice(5));x.fillStyle=g;x.fillRect(0,0,96,54)}
  return createImageBitmap(c)};
-return{birak,kare,piksel,en,boyu,ciz,sil,bakan,sahne,renk,renkler,kopya(a,b){if(a?.dolu){b.width=a.width;b.height=a.height;b.getContext('2d',{alpha:false}).drawImage(a,0,0);b.dolu=1}else ciz(b)}}})();
+return{birak,kare,piksel,en,boyu,ciz,sil,bakan,sahne,renk,renkler,kopya(a,b){if(a?.dolu){b.width=a.width;b.height=a.height;b.getContext('2d',{alpha:false}).drawImage(a,0,0);b.dolu=1;Net.iste(b)}else ciz(b)}}})();
 // Arka plan: WebGL2 ile çizilen oyun görseli, işaretçi ışığı ve sıvı cam. Yalnız bir şey hareket ederken çizer.
 const Sivi=(()=>{
 const cv=document.getElementById('sivi'),gl=cv.getContext('webgl2',{alpha:false,antialias:false,depth:false,stencil:false,powerPreference:'high-performance'});
