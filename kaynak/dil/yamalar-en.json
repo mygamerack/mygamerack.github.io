@@ -68,8 +68,8 @@
 "+m.h?tr1(m.h)+' h'"
 ],
 [
-"o.h?tr1(o.h)+' saat'",
-"o.h?tr1(o.h)+' h'"
+"o.h&&oynS(o)?tr1(o.h)+' saat'",
+"o.h&&oynS(o)?tr1(o.h)+' h'"
 ],
 [
 "} oyun</small></span></button>`).join('')",

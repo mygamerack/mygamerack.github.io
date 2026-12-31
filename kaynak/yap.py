@@ -63,6 +63,26 @@ u=d(u,('const ilkOyun=OA();',"const ilkOyun=OA(),ilkAdres=location.href,ilkUye=/
  ("const adresKapa=()=>{if(OA())history.replaceState(null,'','#'+","const adresKapa=()=>{if(OA())history.replaceState(null,'',UG==='kisi'&&Kabuk1.aktif===3?'#uye/'+encodeURIComponent(uyAd):UG==='yon'&&Kabuk1.aktif===3?'#yonetim':(UG==='msj'||UG==='sohbet')&&Kabuk1.aktif===3?'#mesajlar'+(SK?'/'+encodeURIComponent(SK.ad):''):'#'+"))
 u=d(u,("<b>${esc(String(x.ad||'').slice(0,30)||'Adsız oyuncu')}</b>${x.u?'':' (sen)'}","${(k=>k?`<button type=\"button\" class=\"yok\" data-yk=\"${esc(x.ad)}\">${av(String(x.ad||'?'),'',k)}<b>${esc(x.ad)}</b></button><span data-rz=\"${k}\"></span>`:`<b>${esc(String(x.ad||'').slice(0,30)||'Adsız oyuncu')}</b>`)(x.u||ben)}${x.u?'':' (sen)'}"),
  ("if(b.dataset.sek)sekme(+b.dataset.sek);","if(b.dataset.yk){const a=b.dataset.yk;Kabuk1.kapa();setTimeout(()=>uyeGit(a),420)}else if(b.dataset.sek)sekme(+b.dataset.sek);"))
+# Kütüphane durumları: 0-3 eski kayıtlardaki anlamını korur. 4 ve 5 oynanmamış oyundur; saate, puana, türlere ve rozetlere katılmaz
+u=d(u,("const KS=['Bitirdim','Oynuyorum','Ara verdim','Bıraktım'],","const KS=['Bitirdim','Oynuyorum','Ara verdim','Bıraktım','Oynayacağım','Henüz başlamadım','Her şeyiyle bitirdim','Yeniden oynuyorum','Ara sıra oynuyorum'],KSG=[4,5,1,8,7,2,0,6,3],oynS=o=>o.st!==4&&o.st!==5,"),
+ ("const agirlik=o=>{const p=","const agirlik=o=>{if(!oynS(o))return .3;const p="),
+ ("KS.map((s,i)=>`<option value=\"${i}\"${i==(o?.st??0)?' selected':''}>${s}</option>`).join('')","KSG.map(i=>`<option value=\"${i}\"${i==(o?.st??0)?' selected':''}>${KS[i]}</option>`).join('');ksGor()"),
+ ("(id?$('kh'):$('kn')).focus()}","(!id?$('kn'):$('kh').closest('label').hidden?$('ks'):$('kh')).focus()}"),
+ ("$('kx').onclick=","const ksGor=()=>{const y=!oynS({st:+$('ks').value});for(const e of[$('kh').closest('label'),$('pe'),$('kp'),$('kl').parentElement])e.hidden=y};$('ks').addEventListener('change',ksGor);\n$('kx').onclick="),
+ ("${[o.h?tr1(o.h)+' saat':'',KS[o.st]||'',o.p]","${[o.h&&oynS(o)?tr1(o.h)+' saat':'',KS[o.st]||'',o.p]"),
+ ("</div>${o.s?`<p class=\"pn\"><b>${+o.s}</b>puan</p>`:''}<div class=\"act\">","</div>${o.s&&oynS(o)?`<p class=\"pn\"><b>${+o.s}</b>puan</p>`:''}<div class=\"act\">"),
+ (" const h=hep.reduce((t,[,o])=>t+(+o.h||0),0),p=hep.filter(([,o])=>o.s),ty={};for(const[,o]of hep)"," const oyn=hep.filter(([,o])=>oynS(o)),h=oyn.reduce((t,[,o])=>t+(+o.h||0),0),p=oyn.filter(([,o])=>o.s),ty={};for(const[,o]of oyn)"),
+ (".sort(KSIR[sn][1]),on=oneri();",".sort(KSIR[sn][1]),r1=r.filter(x=>oynS(x[1])),r2=r.filter(x=>!oynS(x[1])),on=oneri();"),
+ ("<div><b>${say3(hep.length)}</b>oyun</div>","<div><b>${say3(hep.length)}</b>oyun</div>${hep.length>oyn.length?`<div><b>${say3(hep.length-oyn.length)}</b>oynanacak</div>`:''}"),
+ ("${r.length?`<div class=\"grid\">${r.map(kkart).join('')}</div>`:'<p class=\"bos\">Kütüphanende bu ada uyan oyun yok.</p>'}</div>","${r1.length?`<div class=\"grid\">${r1.map(kkart).join('')}</div>`:q.trim()?'<p class=\"bos\">Kütüphanende bu ada uyan oyun yok.</p>':'<p class=\"bos\">Oynadığın bir oyun ekleyince burada görünür.</p>'}</div>${r2.length?`<div class=\"ay\" id=\"oynacak\"><div class=\"bas\"><h2>Oynayacaklarım</h2></div><div class=\"grid\">${r2.map(kkart).join('')}</div></div>`:''}"),
+ ("<p class=\"m\">${[o.h?tr1(o.h)+' saat':'',KS[o.st]||'']","<p class=\"m\">${[o.h&&oynS(o)?tr1(o.h)+' saat':'',KS[o.st]||'']"),
+ ("Sen: ${[+m.s?m.s+' puan':'puan vermedin',+m.h?tr1(m.h)+' saat':'']","Sen: ${(oynS(m)?[+m.s?m.s+' puan':'puan vermedin',+m.h?tr1(m.h)+' saat':'']:[KS[m.st]])"),
+ ("</div>${o.s?`<p class=\"pn\"><b>${o.s}</b>puan</p>`:''}</article>`","</div>${o.s&&oynS(o)?`<p class=\"pn\"><b>${o.s}</b>puan</p>`:''}</article>`"),
+ ("sen=u.id===ben,h=l.reduce((t,[,o])=>t+o.h,0),p=l.filter(([,o])=>o.s),ty={};for(const[,o]of l)","sen=u.id===ben,lo=l.filter(([,o])=>oynS(o)),h=lo.reduce((t,[,o])=>t+o.h,0),p=lo.filter(([,o])=>o.s),ty={};for(const[,o]of lo)"),
+ ("r=[...l].sort(USR[uyS][1]);","r=[...lo].sort(USR[uyS][1]),r2=l.filter(([,o])=>!oynS(o)).sort(USR.ad?.[1]);"),
+ ("<div><b>${say3(l.length)}</b>oyun</div>","<div><b>${say3(l.length)}</b>oyun</div>${r2.length?`<div><b>${say3(r2.length)}</b>oynanacak</div>`:''}"),
+ ("(${say3(r.length-uyG)})</button>`:''}</div>`}`)};","(${say3(r.length-uyG)})</button>`:''}</div>${r2.length?`<div class=\"ay\"><div class=\"bas\"><h2>${sen?'Oynayacakların':'Oynayacakları'}</h2></div><div class=\"grid\">${r2.slice(0,60).map(x=>ukart(x)).join('')}</div></div>`:''}`}`)};"),
+ ("kazan(l)","kazan(lo)"))
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
 w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/</style>','<style>/*CSS*/</style><script src="ayar.js"></script>'),
