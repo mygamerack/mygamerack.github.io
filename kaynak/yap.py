@@ -60,7 +60,7 @@ u=d(u,('const ilkOyun=OA();',"const ilkOyun=OA(),ilkAdres=location.href,ilkUye=/
  ("const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin takma adınla herkese görünür.':'Buradan ortak yorum gönderilemiyor; yazdıkların yalnız bu cihazda durur.';",
   "const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin kullanıcı adınla herkese görünür.':'Yorumunu herkes görsün istiyorsan giriş yap. Giriş yapmazsan yalnız bu cihazda durur.';"),
  ('<div class="iki"><label>Takma adın<input id="ya"','<div class="iki uyeli"><label hidden>Takma adın<input id="ya"'),
- ("const adresKapa=()=>{if(OA())history.replaceState(null,'','#'+","const adresKapa=()=>{if(OA())history.replaceState(null,'',UG==='kisi'&&Kabuk1.aktif===3?'#uye/'+encodeURIComponent(uyAd):'#'+"))
+ ("const adresKapa=()=>{if(OA())history.replaceState(null,'','#'+","const adresKapa=()=>{if(OA())history.replaceState(null,'',UG==='kisi'&&Kabuk1.aktif===3?'#uye/'+encodeURIComponent(uyAd):UG==='yon'&&Kabuk1.aktif===3?'#yonetim':'#'+"))
 open('site-uye.js','w').write(u)
 w=open('kabuk.html').read()
 w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/</style>','<style>/*CSS*/</style><script src="ayar.js"></script>'),
