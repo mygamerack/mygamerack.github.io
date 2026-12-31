@@ -47,3 +47,5 @@ html:not(.still) #marka .mrk g>*{animation:rafa .8s cubic-bezier(.3,1.5,.5,1) ba
 /* Oyun içi görüntü ve kapaktan gelen arka plan: düşük çözünürlük yumuşatılır */
 #ark>img.oi{filter:blur(2px);scale:1.02}#ark>img.kp{filter:blur(9px);scale:1.06}#ark>img.yt{clip-path:inset(0)}
 .iki label[hidden]+label{grid-column:1/-1}#kf [hidden]{display:none}
+
+.kb .bas{justify-content:flex-start;gap:6px 16px}.kb .bas select{margin-left:auto}.kb .ks{opacity:.75;align-self:flex-end;padding-bottom:6px}.kb+.kb{margin-top:44px}
