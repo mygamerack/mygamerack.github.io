@@ -70,6 +70,8 @@ w=d(w,('<meta name="claude:search"','<meta name="description"'),('<style>/*CSS*/
  ('<dialog id="dlg"',open('uye.html').read()+'<dialog id="dlg"'),('Kütüphaneni yalnızca sen görürsün.','Bu notu yalnız sen görürsün.'))
 w=d(w,('/*CSS*/',css+open('uye.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',open('kapak.js').read().replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',open('cam.js').read()+open('kabuk.js').read()),('/*SITE*/',u))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
+LG=open('logo/satir.svg').read()
+w=d(w,('<div id="marka"><b id="logo">','<div id="marka">'+LG+'<b id="logo">'),('<footer><b>Gamerack</b>','<footer><b class="altlg">'+LG+'Gamerack</b>'),('<title>Gamerack</title>','<title>Gamerack</title><link rel="icon" href="logo/simge.svg" type="image/svg+xml"><link rel="icon" href="logo/simge-64.png" sizes="64x64"><link rel="apple-touch-icon" href="logo/simge-180.png">'))
 os.makedirs(SITE+'uye',exist_ok=True);open(SITE+'index.html','w').write(w)
 for x in('games.json','hepsi','img','profil'):
     if not os.path.lexists(SITE+x):os.symlink('/home/user/oyun-takip/'+x,SITE+x)
