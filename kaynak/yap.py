@@ -125,6 +125,16 @@ H=hashlib.sha256()
 for f in['games.json']+sorted(glob.glob('hepsi/*',root_dir=SITE)+glob.glob('profil/*',root_dir=SITE)):H.update(open(SITE+f,'rb').read())
 D=H.hexdigest()[:10];w=d(w,('<script src="ayar.js"></script>','<script>'+open('surum.js').read().replace('@D@',D)+'</script><script src="ayar.js"></script>'))
 
+# Yazı tipi: başlıklar Gabarito, geri kalan her yer Onest. Dosyalar sitenin kendisinde (yazi/)
+import shutil
+os.makedirs(SITE+'yazi',exist_ok=True)
+for f in glob.glob('yazi/*.woff2')+glob.glob('yazi/*.txt'):shutil.copy(f,SITE+f)
+i,j=w.index('<style>')+7,w.index('</style>');c=w[i:j]
+c=re.sub(r'font-family:Archivo[^;}]*','font-family:Gabarito,Onest,sans-serif',c);c=re.sub(r'font-stretch:\d+%;?','',c);c=re.sub(r'font-weight:8[58]0','font-weight:800',c)
+c=c.replace('letter-spacing:-.008em;word-spacing:.07em','letter-spacing:-.02em;word-spacing:-.04em').replace('Archivo','Onest');w=w[:i]+open('yazi/yazi.css').read()+c+w[j:]
+w,n=re.subn(r'<link[^>]*fonts\.g[^>]*>\s*','',w);assert n>=2,n;assert 'Archivo' not in w
+w=d(w,('<style>','<link rel="preload" href="yazi/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="yazi/onest-latin.woff2" as="font" type="font/woff2" crossorigin><style>'))
+
 # Dil: Türkçe sayfa index.html, ondan üretilen İngilizce sayfa en.html. Yeni bir yazı dil/en.json'da yoksa üretim durur
 import subprocess
 DB=lambda k:'<nav class="dil'+k+'" aria-label="Dil / Language"><a href="./" lang="tr" hreflang="tr" data-dil="tr" title="Türkçe" aria-current="true">TR</a><a href="en.html" lang="en" hreflang="en" data-dil="en" title="English">EN</a></nav>'
