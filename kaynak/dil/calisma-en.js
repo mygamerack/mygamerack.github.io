@@ -1,0 +1,7 @@
+// İngilizce sayfada oyun verisinin Türkçe kısımları (kısa tanıtım ve dönem yazısı) sözlükten çevrilir
+const CG=n=>String(n).replace(/^\D+/,'')==='1'?'':'s';
+const DIL=(()=>{const{x:X,t:T}=/*OYUN*/;const lo=s=>s.toLocaleLowerCase('tr'),A={Ocak:'January',Şubat:'February',Mart:'March',Nisan:'April',Mayıs:'May',Haziran:'June',Temmuz:'July',Ağustos:'August',Eylül:'September',Ekim:'October',Kasım:'November',Aralık:'December',İlkbahar:'Spring',Yaz:'Summer',Sonbahar:'Fall',Kış:'Winter'};
+const W=[[/^(\d{4}) (?:ilk|birinci|1\.) çeyrek$/,'Q1 $1'],[/^(\d{4}) (?:ikinci|2\.) çeyrek$/,'Q2 $1'],[/^(\d{4}) (?:üçüncü|3\.) çeyrek$/,'Q3 $1'],[/^(\d{4}) (?:son|dördüncü|4\.) çeyrek$/,'Q4 $1'],[/^(\d{4}) ilk yarısı$/,'First half of $1'],[/^(\d{4}) ikinci yarısı$/,'Second half of $1'],[/^(\d{4}) ortası$/,'Mid $1'],[/^(\d{4}) sonu$/,'Late $1'],[/^(\d{4}) başı$/,'Early $1'],[/^Tarih yok$/,'No date']];
+const w=s=>{for(const[r,y]of W)if(r.test(s))return s.replace(r,y);return s.replace(/^[\p{L}]+/u,m=>A[m]||m)};
+const x=s=>T[s]||s.replace(/2\. Dünya Savaşı/gi,'ikinci dünya savaşı').split(/\.\s+|\.$/).filter(Boolean).map(c=>{const t=c.split(',').map(p=>X[lo(p.trim())]||p.trim()).join(', ');return t[0].toUpperCase()+t.slice(1)+'.'}).join(' ');
+let a;return{w,x,oyun:g=>({...g,n:g.n.replace(/^(.+) (yeni|devam) oyunu \(adı açıklanmadı\)$/,(_,a,b)=>`${b==='yeni'?'New ':''}${a} ${b==='yeni'?'game':'sequel'} (title not announced)`),x:g.x&&x(g.x),w:g.w&&w(g.w)}),acik:()=>a||=fetch('dil/en.json?v=@S@').then(r=>r.json()).catch(()=>{a=null;return{}})}})();

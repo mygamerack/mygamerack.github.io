@@ -1,0 +1,78 @@
+[
+[
+"['gün','saat','dakika','saniye']",
+"['days','hours','min','sec']"
+],
+[
+"'dakika']:[tr1(n<10?Math.round(n*2)/2:Math.round(n)),'saat']",
+"'minutes']:[tr1(n<10?Math.round(n*2)/2:Math.round(n)),Math.round(n*2)===2?'hour':'hours']"
+],
+[
+"${say3(hep.length)}</b>oyun</div>",
+"${say3(hep.length)}</b>${hep.length===1?'game':'games'}</div>"
+],
+[
+"${say3(l.length)}</b>oyun</div>",
+"${say3(l.length)}</b>${l.length===1?'game':'games'}</div>"
+],
+[
+"m.s+' puan':'puan vermedin'",
+"m.s+'/10':'no score'"
+],
+[
+"<b>%${g.pc}</b>",
+"<b>${g.pc}%</b>"
+],
+[
+"'okudu'",
+"'read'"
+],
+[
+"`${c.length} yorum`",
+"`${c.length} review${CG(c.length)}`"
+],
+[
+"`Neden: ${y.neden}`",
+"`Reason: ${y.neden}`"
+],
+[
+"` Neden: ${esc(y.neden)}`",
+"` Reason: ${esc(y.neden)}`"
+],
+[
+"s(o.uye,'üye')",
+"s(o.uye,o.uye===1?'member':'members')"
+],
+[
+"s(o.yorum,'yorum')",
+"s(o.yorum,o.yorum===1?'review':'reviews')"
+],
+[
+"s(o.oyun,'eklenen oyun')",
+"s(o.oyun,o.oyun===1?'game added':'games added')"
+],
+[
+"toLocaleUpperCase('tr')",
+"toLocaleUpperCase('en')"
+],
+[
+"then(([j])=>{G=j;",
+"then(([j])=>{G=j.map(DIL.oyun);"
+],
+[
+"p=s.split('|');if(PB.size",
+"p=s.split('|');if(p[3])p[3]=(await DIL.acik())[g.id]||'';if(PB.size"
+],
+[
+"+m.h?tr1(m.h)+' saat'",
+"+m.h?tr1(m.h)+' h'"
+],
+[
+"o.h?tr1(o.h)+' saat'",
+"o.h?tr1(o.h)+' h'"
+],
+[
+"} oyun</small></span></button>`).join('')",
+"}</small></span></button>`).join('')"
+]
+]

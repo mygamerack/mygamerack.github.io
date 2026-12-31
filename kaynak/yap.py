@@ -55,7 +55,7 @@ os.makedirs('/home/user/oyun-takip',exist_ok=True);open('/home/user/oyun-takip/i
 # ---- Kendi adresindeki üyelikli site: aynı sayfa + uye.* (claude.ai sürümü bunları içermez)
 SITE='/home/user/oyun-sitesi/'
 i=s.index('(async()=>{try{const[db,user]');j=s.index('}catch{}})();',i)+len('}catch{}})();')
-u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+'uyBasla(ilkUye);'+s[j:]
+u=s[:i]+open('uye.js').read()+open('topluluk.js').read()+'/*DILJS*/uyBasla(ilkUye);'+s[j:]
 u=d(u,('const ilkOyun=OA();',"const ilkOyun=OA(),ilkAdres=location.href,ilkUye=/^#uye\\/(.+)$/.test(location.hash)?decodeURIComponent(location.hash.slice(5)):'';"),
  ("const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin takma adınla herkese görünür.':'Buradan ortak yorum gönderilemiyor; yazdıkların yalnız bu cihazda durur.';",
   "const ydurum=()=>ylive&&yazar!==false?'Yorumun ve fiyat beklentin kullanıcı adınla herkese görünür.':'Yorumunu herkes görsün istiyorsan giriş yap. Giriş yapmazsan yalnız bu cihazda durur.';"),
@@ -80,6 +80,25 @@ import hashlib,glob
 H=hashlib.sha256()
 for f in['games.json']+sorted(glob.glob('hepsi/*',root_dir=SITE)+glob.glob('profil/*',root_dir=SITE)):H.update(open(SITE+f,'rb').read())
 D=H.hexdigest()[:10];w=d(w,('<script src="ayar.js"></script>','<script>'+open('surum.js').read().replace('@D@',D)+'</script><script src="ayar.js"></script>'))
-V=hashlib.sha256(w.encode()).hexdigest()[:10];w=d(w,('@S@',V))
+
+# Dil: Türkçe sayfa index.html, ondan üretilen İngilizce sayfa en.html. Yeni bir yazı dil/en.json'da yoksa üretim durur
+import subprocess
+DB=lambda k:'<nav class="dil'+k+'" aria-label="Dil / Language"><a href="./" lang="tr" hreflang="tr" data-dil="tr" title="Türkçe" aria-current="true">TR</a><a href="en.html" lang="en" hreflang="en" data-dil="en" title="English">EN</a></nav>'
+w=d(w,('<div id="sag">','<div id="sag">'+DB(' ust')),('<div id="sahne">','<div id="sahne">'+DB(' orta')),('<div class="ic"><h2 id="lb">','<div class="ic">'+DB(' liste')+'<h2 id="lb">'),('<button class="b" id="play">',DB('')+'<button class="b" id="play">'),
+ ('<title>Gamerack</title>','<title>Gamerack</title><link rel="alternate" hreflang="tr" href="https://mygamerack.github.io/"><link rel="alternate" hreflang="en" href="https://mygamerack.github.io/en.html">'),
+ ('/*DILJS*/',"document.addEventListener('click',e=>{const a=e.target.closest('[data-dil]');if(!a||e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();try{localStorage['oyun.dil']=a.dataset.dil}catch{}if(!a.hasAttribute('aria-current'))location.href=a.getAttribute('href')+location.hash});"))
+tr=w;yl=json.load(open('dil/yamalar-en.json'));en=w
+for a,b in yl:
+    assert a in en,('yama',a);en=en.replace(a,b)
+open('/tmp/en-once.html','w').write(en)
+subprocess.run(['node','dil/cevir.js','/tmp/en-once.html','dil/en.json','/tmp/en.html'],check=True);en=open('/tmp/en.html').read()
+en=re.sub(r"toLocale(Date|Time|)String\('tr'",r"toLocale\1String('en'",en)
+en=d(en,('<html lang="tr">','<html lang="en">'),('<script src="ayar.js"></script>','<script src="ayar.js"></script><script>'+open('dil/calisma-en.js').read().replace('/*OYUN*/',json.dumps(json.load(open('dil/oyun-en.json')),ensure_ascii=False,separators=(',',':')))+'</script>'))
+en=en.replace(' title="Türkçe" aria-current="true">',' title="Türkçe">').replace(' title="English">',' title="English" aria-current="true">')
+# İlk gelişte tarayıcı dilleri arasında Türkçe yoksa İngilizce sayfa açılır; elle yapılan seçim hep önce gelir
+w=d(w,('<meta charset="utf-8">','''<meta charset="utf-8"><script>try{const d=localStorage['oyun.dil'];if(d?d==='en':!/bot|crawl|spider/i.test(navigator.userAgent)&&![].concat(navigator.languages||navigator.language).some(x=>/^tr/i.test(x)))location.replace('en.html'+location.search+location.hash)}catch{}</script>'''))
+AC=open('dil/acik-en.json').read()
+V=hashlib.sha256((w+en+AC).encode()).hexdigest()[:10];w=w.replace('@S@',V);en=en.replace('@S@',V)
+os.makedirs(SITE+'dil',exist_ok=True);open(SITE+'dil/en.json','w').write(AC);open(SITE+'en.html','w').write(en)
 os.makedirs(SITE+'uye',exist_ok=True);open(SITE+'index.html','w').write(w);open(SITE+'surum.txt','w').write(V)
 print('üyelikli',V,D,len(w.encode()))
