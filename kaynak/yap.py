@@ -114,7 +114,18 @@ KBK=d(KBK,("[x,y]=odak(m.getAttribute('src'))","[x,y]=m.odk||odak(m.getAttribute
 # Büyütülen pencerede fare ve ekran ölçüleri pencerenin kendi ölçüsüne çevrilir
 CAM=d(open('cam.js').read(),("const r=pf.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;","const r=pf.getBoundingClientRect(),z=r.width/pf.offsetWidth||1,x=(e.clientX-r.left)/z,y=(e.clientY-r.top)/z;"),
  ("const r=s.getBoundingClientRect(),w=","const r0=s.getBoundingClientRect(),z=r0.width/s.offsetWidth||1,innerWidth=self.innerWidth/z,innerHeight=self.innerHeight/z,r={left:r0.left/z,top:r0.top/z,bottom:r0.bottom/z,width:r0.width/z},w="))
-w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak.json').read())+open('sivi.js').read()),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
+# Büyük afişler: 3840 genişliğe kadar görsel, ekranın gerçek çözünürlüğünde çizim (img/afis; telefona ve düşük bellekli aygıta afis/k)
+KNET=d(KNET,('/hero\\/(.+)\\.jpg/','/afis\\/(?:k\\/)?(.+)\\.webp/'))
+SV2=d(open('sivi.js').read(),('k=Math.min(1,1440/hw)','k=olcek(hw,mh,dik)'),
+ # Küçültme düzeyi elle hesaplanır: cam kenarında komşu piksel farkı yanıltıp tırtık yapıyordu
+ ('return texture(t,q,b).rgb;','return textureLod(t,q,max(0.,log2(z.x*float(textureSize(t,0).x)/R.x)-.25)+b).rgb;'),
+ ('const kasa=new Map()','const olcek=(w,h,dik)=>{gen=innerWidth*oran;const k=Math.max(gen/w,innerHeight*oran*(dik?DH:.95)/h)*1.08;return k>.85?1:k};let gen=0;const kasa=new Map()'),
+ ('Math.sqrt(1.35e6/(innerWidth*innerHeight))','enc(innerWidth>900&&matchMedia("(pointer:fine)").matches?4e6:1.35e6)'),
+ ('const boy=()=>{','const enc=n=>Math.sqrt(n/(innerWidth*innerHeight)),enaz=()=>Math.min(.9,enc(1.35e6)),boy=()=>{'),
+ ('oran>.9){tavan=Math.max(.9,oran*.8)','oran>enaz()+.01){tavan=Math.max(enaz(),oran*.8)'),
+ ('if(dik!==(dik=innerWidth<innerHeight)&&simdi)','if((dik!==(dik=innerWidth<innerHeight)||innerWidth*oran>gen*1.3)&&simdi)'))
+w=d(w,('/*CSS*/',css+open('uye.css').read()+open('pencere.css').read()),('/*DIPNOT*/',dip.replace('ziyaretçiler yazar','üyeler yazar')),('/*KAYNAK*/',kay),('/*SIVI*/',KNET.replace('/*ODAK*/',open('odak-uye.json').read())+SV2),('/*KABUK*/',CAM+KBK),('/*SITE*/',u))
+w=d(w,('`img/hero/${g.id}.jpg`','`img/afis/${AFK}${g.id}.webp`'),('const bic=g=>',"const AFK=screen.width*(devicePixelRatio||1)>=1700&&Math.min(screen.width,screen.height)>600&&!(navigator.deviceMemory<4)&&!navigator.connection?.saveData?'':'k/';const bic=g=>"))
 assert w.count('Oyun Arşivi')==4;w=w.replace('Oyun Arşivi','Gamerack')
 LG=open('logo/satir.svg').read()
 w=d(w,('<div id="marka"><b id="logo">','<div id="marka">'+LG+'<b id="logo">'),('<footer><b>Gamerack</b>','<footer><b class="altlg">'+LG+'Gamerack</b>'),('<title>Gamerack</title>','<title>Gamerack</title><link rel="icon" href="logo/simge.svg" type="image/svg+xml"><link rel="icon" href="logo/simge-64.png" sizes="64x64"><link rel="apple-touch-icon" href="logo/simge-180.png">'))

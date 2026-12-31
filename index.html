@@ -246,7 +246,7 @@ dialog .b.kpt{position:absolute;z-index:4;top:22px;right:22px;width:52px;height:
 /* 2K ve 4K ekranlarda pencere yazısıyla birlikte büyür; --z değerini pencere.js ölçer */
 dialog{zoom:var(--z,1)}@media(min-width:721px){dialog{max-height:calc(92dvh/var(--z,1))}}
 </style><script>// GitHub Pages dosyaları tarayıcıda 10 dakika tutulur. Veri dosyaları sürüm numarasıyla istenir; sayfa eskiyse kendini bir kez yeniler
-(()=>{const S='ea159b9560',D='b620583814',F=fetch;self.fetch=(u,o)=>F(typeof u==='string'&&/^(hepsi\/|profil\/|games\.json)/.test(u)?u+'?v='+D:u,o);
+(()=>{const S='93df848f4f',D='b620583814',F=fetch;self.fetch=(u,o)=>F(typeof u==='string'&&/^(hepsi\/|profil\/|games\.json)/.test(u)?u+'?v='+D:u,o);
 let son=0;const bak=async()=>{son=Date.now();try{const r=await F('surum.txt?'+son,{cache:'no-store'}),t=(await r.text()).trim();if(!r.ok||!/^\w{10}$/.test(t)||t===S||sessionStorage.getItem('surum')===t)return;
  const y=await(await F(location.pathname,{cache:'reload'})).text();if(!y.includes(t))return;const p=document.getElementById('panel');if(document.querySelector('dialog[open]')||son<Date.now()-15e3&&p&&!p.hidden)return;sessionStorage.setItem('surum',t);location.reload()}catch{}};
 bak();document.addEventListener('visibilitychange',()=>{const p=document.getElementById('panel');if(!document.hidden&&Date.now()-son>6e5&&p?.hidden)bak()})})();
@@ -320,7 +320,7 @@ return{async yol(k){await(A||adres());return yol(k)},iste(c){if(c.net||navigator
 // Kapaklar: img/n 6×16, img/e ve img/k 4×6 kapaklık sayfalardır. Sayfanın tamamı bellekte tutulmaz: yalnız
 // ekrana yaklaşan kartın kapağı kendi tuvaline kesilir, uzaklaşınca tuval boşalır. Kartın rengi kapağından çıkar.
 // Sahne görselinin odağı (0-1): her ekran oranında görünür kalması gereken nokta
-const ODK={"e1086940":[22,45],"e1091500":[66,32],"e1145360":[50,40],"e1174180":[74,38],"e1245620":[50,48],"e1593500":[53,48],"e2050650":[16,50],"e220":[73,38],"e292030":[70,38],"e367520":[45,45],"e413150":[87,70],"e489830":[73,45],"e504230":[50,50],"e620":[58,55],"e632470":[68,48],"e814380":[50,62],"amongus":[48,40],"ananta":[40,35],"apothecary":[50,55],"arizona":[75,45],"armatus":[62,35],"b4b2":[55,50],"brokensword2":[72,60],"clutch":[65,60],"coh":[45,60],"corpseparty":[52,60],"danganronpa":[62,50],"darkheresy":[55,50],"erosion":[80,50],"exodus":[68,50],"fable":[72,35],"fateextra":[55,40],"ff7":[45,40],"graveseasons":[52,45],"gundam":[60,50],"humankind2":[60,50],"inj3":[45,30],"intothedead":[50,55],"karia":[45,35],"lotf2":[60,45],"megaman":[60,50],"metro":[58,35],"muramasa":[55,60],"outward2":[50,50],"p4r":[55,45],"pony2":[50,40],"roadkings":[50,40],"s2295170":[40,50],"s2348250":[55,40],"s2376260":[50,60],"s2744160":[65,40],"s3078150":[42,60],"s3371050":[30,40],"s3517740":[60,45],"s3749580":[47,45],"saga3":[52,50],"showa":[60,45],"sod3":[35,40],"spyro":[62,45],"squadron42":[50,55],"starfinder":[48,40],"stranger":[48,45],"stronghold4":[52,65],"swordfairy":[55,45],"talos3":[55,45],"tankrat":[55,50],"titanquest2":[45,40],"tomb":[53,35],"trine6":[58,35],"tropico7":[55,40],"usualjune":[58,65],"windblown":[52,50],"witchbrook":[45,40],"witchfire":[50,40],"wolong2":[50,35],"yugioh":[48,45]},odak=u=>(ODK[/hero\/(.+)\.jpg/.exec(u)?.[1]]||[50,45]).map(x=>x/100);
+const ODK={"e1086940":[22,45],"e1091500":[66,32],"e1145360":[50,40],"e1174180":[74,38],"e1245620":[50,48],"e1593500":[53,48],"e2050650":[16,50],"e220":[73,38],"e292030":[70,38],"e367520":[62,45],"e413150":[87,70],"e489830":[73,45],"e504230":[50,50],"e620":[58,55],"e632470":[68,48],"e814380":[50,62],"amongus":[62,50],"ananta":[50,42],"apothecary":[50,45],"arizona":[45,45],"armatus":[62,35],"b4b2":[52,45],"brokensword2":[52,45],"clutch":[65,60],"coh":[50,45],"corpseparty":[75,45],"danganronpa":[62,50],"darkheresy":[45,45],"erosion":[75,45],"exodus":[66,50],"fable":[50,50],"fateextra":[52,50],"ff7":[45,40],"graveseasons":[77,45],"gundam":[62,50],"humankind2":[55,45],"inj3":[50,45],"intothedead":[70,45],"karia":[68,40],"lotf2":[48,45],"megaman":[47,45],"metro":[42,45],"muramasa":[66,50],"outward2":[25,40],"p4r":[66,40],"pony2":[50,40],"roadkings":[55,45],"s2295170":[35,45],"s2348250":[75,45],"s2376260":[52,40],"s2744160":[62,50],"s3078150":[45,45],"s3371050":[42,50],"s3517740":[62,50],"s3749580":[47,45],"saga3":[55,45],"showa":[76,50],"sod3":[35,40],"spyro":[48,45],"squadron42":[75,45],"starfinder":[64,45],"stranger":[50,45],"stronghold4":[32,45],"swordfairy":[55,45],"talos3":[50,60],"tankrat":[66,50],"titanquest2":[50,50],"tomb":[60,38],"trine6":[65,45],"tropico7":[50,45],"usualjune":[72,45],"windblown":[72,45],"witchbrook":[65,45],"witchfire":[72,45],"wolong2":[47,45],"yugioh":[70,40]},odak=u=>(ODK[/afis\/(?:k\/)?(.+)\.webp/.exec(u)?.[1]]||[50,45]).map(x=>x/100);
 const Kapak=(()=>{
 const BIC={n:[96,6,300,140,'webp'],e:[24,4,400,187,'jpg'],k:[24,4,400,187,'jpg']},ac=new Map();let bos=0;
 const yer=k=>{const[a,s,w,h,u]=BIC[k[0]],n=+k.slice(1),i=n%a;return{url:`img/${k[0]}/${n/a|0}.${u}`,x:i%s*w,y:(i/s|0)*h,w,h}};
@@ -391,7 +391,7 @@ float ns(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h2(i)
 vec3 im(sampler2D t,float a,vec2 f,vec2 u,float b){ // görseli sıvının üstünde kalan alana oturtur; odağı görünür tutar, taşan alt kısım yansıma olur
  float por=step(R.x,R.y),s=R.x/H;vec2 q=vec2(u.x,u.y*R.y/H),z=s>a?vec2(1.,a/s):vec2(s/a,1.);
  q=(q-.5)/(1.025+.05*(1.-Z))+.5;q=clamp(f-vec2(mix(.66,.5,por),.5)*z,vec2(0),1.-z)+q*z;
- q=abs(q);q=1.-abs(1.-q);return texture(t,q,b).rgb;}
+ q=abs(q);q=1.-abs(1.-q);return textureLod(t,q,max(0.,log2(z.x*float(textureSize(t,0).x)/R.x)-.25)+b).rgb;}
 vec3 zemin(vec2 px,float b){
  // derinlik: görsel işaretçiye göre bükülmeden hafifçe kayar
  vec2 u=px/R;float w=u.x-.5;vec2 e=(I.xy/R-.5)*-.022*I.z;
@@ -448,10 +448,10 @@ const U={};for(const n of['R','D','T','P','V','K','Z','I','Q','S','A','B','Aa','
 const doku=(f)=>{const t=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,t);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,f);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);return t};
 // --- görseller: ekranda görünecek dilim kırpılıp yüklenir; bellekte en çok 3 doku kalır ---
 const DH=.58;let ha=0; // DH: dik ekranda görselin kapladığı boy
-const kasa=new Map(),cop=new Set(),sil=x=>x.then(y=>{cop.add(y);temiz()}).catch(()=>{}),temiz=()=>{for(const y of cop)if(y!==A&&y!==B){gl.deleteTexture(y.t);cop.delete(y)}};
+const olcek=(w,h,dik)=>{gen=innerWidth*oran;const k=Math.max(gen/w,innerHeight*oran*(dik?DH:.95)/h)*1.08;return k>.85?1:k};let gen=0;const kasa=new Map(),cop=new Set(),sil=x=>x.then(y=>{cop.add(y);temiz()}).catch(()=>{}),temiz=()=>{for(const y of cop)if(y!==A&&y!==B){gl.deleteTexture(y.t);cop.delete(y)}};
 const al=url=>{if(kasa.has(url)){const x=kasa.get(url);kasa.delete(url);kasa.set(url,x);return x}
  const s=(async()=>{const m=await Kapak.sahne(url),mw=Kapak.en(m),mh=Kapak.boyu(m),dik=innerWidth<innerHeight,
-  hw=dik?Math.min(mw,Math.ceil(mh*innerWidth/(innerHeight*DH)*1.12)):mw,k=Math.min(1,1440/hw),od=odak(url),sx=Math.floor(Math.max(0,Math.min(mw-hw,od[0]*mw-hw/2)))&~1,dz=Kapak.kare(m)&&k===1,c=dz?{width:hw,height:mh}:await createImageBitmap(m,sx,0,hw,mh,k<1?{resizeWidth:Math.round(hw*k),resizeHeight:Math.round(mh*k),resizeQuality:'high'}:{});if(!dz)m.close();
+  hw=dik?Math.min(mw,Math.ceil(mh*innerWidth/(innerHeight*DH)*1.12)):mw,k=olcek(hw,mh,dik),od=odak(url),sx=Math.floor(Math.max(0,Math.min(mw-hw,od[0]*mw-hw/2)))&~1,dz=Kapak.kare(m)&&k===1,c=dz?{width:hw,height:mh}:await createImageBitmap(m,sx,0,hw,mh,k<1?{resizeWidth:Math.round(hw*k),resizeHeight:Math.round(mh*k),resizeQuality:'high'}:{});if(!dz)m.close();
   const t=doku(gl.LINEAR_MIPMAP_LINEAR);// parça parça yüklenir: tek seferde yüklemek 16 MB'lık aktarma tamponu açtırıyordu
   gl.texStorage2D(gl.TEXTURE_2D,1+Math.floor(Math.log2(Math.max(c.width,c.height))),gl.RGBA8,c.width,c.height);for(let y=0;y<c.height;y+=96){const h=Math.min(96,c.height-y),d=dz?(await Kapak.piksel(m,sx,y,hw,h)).d:await createImageBitmap(c,0,y,c.width,h);gl.bindTexture(gl.TEXTURE_2D,t);if(dz){gl.pixelStorei(gl.UNPACK_ROW_LENGTH,d.width);gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,c.width,h,gl.RGBA,gl.UNSIGNED_BYTE,d.data);gl.pixelStorei(gl.UNPACK_ROW_LENGTH,0)}else{gl.texSubImage2D(gl.TEXTURE_2D,0,0,y,gl.RGBA,gl.UNSIGNED_BYTE,d);d.close()}}
   gl.generateMipmap(gl.TEXTURE_2D);const o={t,a:c.width/c.height,f:[(od[0]*mw-sx)/hw,od[1]]};(dz?m:c).close();return o})();
@@ -459,12 +459,12 @@ const al=url=>{if(kasa.has(url)){const x=kasa.get(url);kasa.delete(url);kasa.set
 const buda=n=>{for(const[k,x]of kasa){if(kasa.size<=n)break;if(k===simdi)continue;kasa.delete(k);sil(x)}};
 let simdi='';
 let A=null,B=null,P=1,O=[0,0],tavan=9,oran=1,yav=0,zum=1,bz=0;
-const boy=()=>{oran=Math.min(devicePixelRatio||1,2,tavan,Math.sqrt(1.35e6/(innerWidth*innerHeight)));cv.width=innerWidth*oran|0;cv.height=innerHeight*oran|0;gl.viewport(0,0,cv.width,cv.height)};let dik=innerWidth<innerHeight;addEventListener('resize',()=>{boy();if(dik!==(dik=innerWidth<innerHeight)&&simdi){const u=simdi;simdi='';buda(0);al(u).then(n=>{A=B=n;simdi=u})}});boy();
+const enc=n=>Math.sqrt(n/(innerWidth*innerHeight)),enaz=()=>Math.min(.9,enc(1.35e6)),boy=()=>{oran=Math.min(devicePixelRatio||1,2,tavan,enc(innerWidth>900&&matchMedia("(pointer:fine)").matches?4e6:1.35e6));cv.width=innerWidth*oran|0;cv.height=innerHeight*oran|0;gl.viewport(0,0,cv.width,cv.height)};let dik=innerWidth<innerHeight;addEventListener('resize',()=>{boy();if((dik!==(dik=innerWidth<innerHeight)||innerWidth*oran>gen*1.3)&&simdi){const u=simdi;simdi='';buda(0);al(u).then(n=>{A=B=n;simdi=u})}});boy();
 return{al,get canli(){return P<1||zum>0},uyku(){cv.width=cv.height=1;buda(1)},uyan:boy,
  async goster(url,x,y,hizli){simdi=url;const n=await al(url);return bas=>{ if(!bas())return;A=B||n;B=n;temiz();P=hizli||A===n?1:0;O=[x,y];zum=hizli?0:1;}},
  ciz(t,dt,s){ // s: {v,k,c,bar,len,ara,dam,bas}
   if(!B)return;if(P<1){P=Math.min(1,P+dt/1.25);if(P===1){A=B;buda(1);temiz()}}zum=Math.max(0,zum-dt/5);
-  if(dt>.024){if(++yav>45&&oran>.9){tavan=Math.max(.9,oran*.8);yav=0;boy()}}else yav=Math.max(0,yav-1);
+  if(dt>.024){if(++yav>45&&oran>enaz()+.01){tavan=Math.max(enaz(),oran*.8);yav=0;boy()}}else yav=Math.max(0,yav-1);
   const d=cv.width/innerWidth,k=r=>r.map(x=>x*d);
   gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,A.t);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,B.t);
   gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);gl.uniform1f(U.Z,1-zum*zum);gl.uniform4fv(U.Q,k([...s.q.slice(0,3),0]).slice(0,3).concat(s.q[3]));gl.uniform1f(U.S,s.s*d);gl.uniform3f(U.I,s.is[0]*d,s.is[1]*d,s.is[2]);gl.uniform2f(U.R,cv.width,cv.height);gl.uniform1f(U.D,d);gl.uniform1f(U.T,t);
@@ -714,7 +714,7 @@ const renkK=g=>RK[g.id]||(kod(g)?Kapak.renk(kod(g)):RNK[(g.y?.[0]??g.n.length)%1
 const punto=n=>{const u=Math.max(...n.split(/\s+/).map(w=>w.length));for(let s=30;s>7;s--)if(u*s*.5<=98&&Math.ceil(n.length*s*.5/92)*s*.9<=38)return s;return 7};
 const box=g=>{const k=kod(g);return k?`<canvas class="box" data-kap="${k}" width="1" height="1" aria-hidden="true"></canvas>`:`<div class="box yz" style="--c:${renkG(g)};--yb:${punto(g.n)}cqw" aria-hidden="true"><b>${esc(g.n)}</b></div>`};
 // Kabuğun istediği biçim: h arka plan (sahne, yoksa kapak, yoksa renk)
-const bic=g=>({id:g.id,n:g.n,c:renkG(g),ck:renkK(g)||'',kap:box(g),kod:kod(g),h:g.b?`img/hero/${g.id}.jpg`:kod(g)?'kap:'+kod(g):'renk:'+renkG(g),ust:[g.d?(gelecek(g)?fmt(g.d):g.d.slice(0,4)):g.w,g.p].filter(Boolean).join(', ')});
+const AFK=screen.width*(devicePixelRatio||1)>=1700&&Math.min(screen.width,screen.height)>600&&!(navigator.deviceMemory<4)&&!navigator.connection?.saveData?'':'k/';const bic=g=>({id:g.id,n:g.n,c:renkG(g),ck:renkK(g)||'',kap:box(g),kod:kod(g),h:g.b?`img/afis/${AFK}${g.id}.webp`:kod(g)?'kap:'+kod(g):'renk:'+renkG(g),ust:[g.d?(gelecek(g)?fmt(g.d):g.d.slice(0,4)):g.w,g.p].filter(Boolean).join(', ')});
 // Oyun listesi games.json dosyasında: id, n ad, s stüdyo, d kesin tarih, w dönem yazısı, k sıralama, p platformlar, x açıklama, h en beklenenler (üst raf), ni görseli yok, b img/hero/<id>.jpg sahnesi var, r beklenme sırası, t img/k/<t/24>.jpg içindeki kapak yeri (4×6), y tür numaraları (TUR), v Steam etiketleri (benzerlik için). Çıkmış oyunlar eski.json dosyasında (kapaklar img/e)
 // ---- Arşiv: hepsi/0..n.json. Satır: id|ad|tarih|platform|tür|olumlu %|kapak|etiketler. Bilinirlik sırasındadır; 0. dosyada ilk 20 bin oyun var
 // id yalnız sayıysa Steam oyunu (önüne e gelir); tarih yyyy, yyyyaa veya yyyyaagg, sonda ? varsa çıkmamış; kapak n12 → img/n, e12 → img/e
